@@ -1,0 +1,38 @@
+<!-- Subagent tree -->
+<div class="w-full font-mono text-sm leading-6 text-slate-800 dark:text-slate-200">
+  <div class="flex gap-2 px-2">
+    <span class="animate-pulse select-none text-blue-600" aria-hidden="true">●</span>
+    <p>Running 3 agents… <span class="text-slate-500 dark:text-slate-400">(2m 14s · 48.2k tokens)</span></p>
+  </div>
+  <ul class="px-2 pl-4">
+    <li class="flex gap-2">
+      <span class="select-none text-slate-500 dark:text-slate-400" aria-hidden="true">├─</span>
+      <div class="min-w-0">
+        <p class="truncate">
+          <span class="text-green-600">✓</span> explore
+          <span class="text-slate-500 dark:text-slate-400">· Map the preview pipeline · 12 tool uses</span>
+        </p>
+      </div>
+    </li>
+    <li class="flex gap-2">
+      <span class="select-none text-slate-500 dark:text-slate-400" aria-hidden="true">├─</span>
+      <div class="min-w-0">
+        <p class="truncate">
+          <span class="animate-pulse text-blue-600">◐</span> registry
+          <span class="text-slate-500 dark:text-slate-400">· Generate install manifests · 7 tool uses</span>
+        </p>
+        <p class="truncate text-slate-500 dark:text-slate-400">│&nbsp; └ Write(public/r/index.json)</p>
+      </div>
+    </li>
+    <li class="flex gap-2">
+      <span class="select-none text-slate-500 dark:text-slate-400" aria-hidden="true">└─</span>
+      <div class="min-w-0">
+        <p class="truncate">
+          <span class="text-slate-500 dark:text-slate-400">○</span> review
+          <span class="text-slate-500 dark:text-slate-400">· Waiting on registry</span>
+        </p>
+      </div>
+    </li>
+  </ul>
+  <div class="mt-2 px-2 text-xs text-slate-500 dark:text-slate-400">ctrl+b run in background · esc interrupt</div>
+</div>

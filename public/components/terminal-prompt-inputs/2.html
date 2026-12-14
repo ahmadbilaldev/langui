@@ -1,0 +1,28 @@
+<!-- Boxed prompt with mode line -->
+<form class="w-full font-mono text-sm leading-6 text-slate-800 dark:text-slate-200">
+  <div class="relative border border-slate-300 bg-slate-50 dark:border-slate-700 dark:bg-slate-950 focus-within:border-blue-600 dark:focus-within:border-blue-600">
+    <span class="absolute -top-3 left-3 bg-slate-50 px-2 text-xs leading-6 text-slate-500 dark:bg-slate-950 dark:text-slate-400">┤ ~/langui ├</span>
+    <label for="terminal-boxed-prompt" class="sr-only">Enter your prompt</label>
+    <div class="flex gap-2 px-4 pb-2 pt-4">
+      <span class="select-none font-bold text-blue-600" aria-hidden="true">❯</span>
+      <textarea
+        id="terminal-boxed-prompt"
+        rows="3"
+        class="w-full resize-none border-0 bg-transparent p-0 font-mono text-sm leading-6 caret-blue-600 placeholder-slate-400 focus:outline-none focus:ring-0 dark:placeholder-slate-600"
+        placeholder="describe a task, or type / for commands"
+      ></textarea>
+    </div>
+    <div
+      class="flex flex-wrap items-center justify-between gap-x-4 border-t border-dashed border-slate-300 px-4 py-1 text-xs dark:border-slate-700"
+    >
+      <span class="font-bold text-blue-600">-- INSERT --</span>
+      <span class="text-slate-500 dark:text-slate-400">@ files · / commands · ! shell</span>
+      <button
+        type="submit"
+        class="px-1 text-slate-800 hover:bg-blue-600 hover:text-white focus:bg-blue-600 focus:text-white focus:outline-none dark:text-slate-200"
+      >
+        [ send ⏎ ]
+      </button>
+    </div>
+  </div>
+</form>

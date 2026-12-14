@@ -26,6 +26,11 @@ export default function Header() {
       href: '/components/',
       external: false,
     },
+    {
+      title: 'Terminal',
+      href: '/terminal/',
+      external: false,
+    },
   ]
   const socialLinks = [
     {

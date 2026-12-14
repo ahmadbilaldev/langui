@@ -38,3 +38,6 @@ yarn-error.log*
 # seo
 public/sitemap.xml
 public/robots.txt
+
+# local tooling
+.claude/

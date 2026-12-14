@@ -23,7 +23,7 @@
 
 [LangUI](https://www.LangUI.dev) is powered by Tailwind CSS with free components tailored for your AI projects. It offers a collection of beautiful, ready-to-use components to enhance the user interface of your AI applications, allowing you to focus on building the next best project while leaving the UI to LangUI.
 
-> ⭐️ LangUI is Open Source and its 50+ components are completely free. Please star it to show your support!
+> ⭐️ LangUI is Open Source and its 70+ components are completely free. Please star it to show your support!
 
 ![LangUI](./screenshots/1.png)
 

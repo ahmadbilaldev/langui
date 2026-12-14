@@ -31,7 +31,13 @@ export async function generateMetadata({ params }) {
 export const dynamicParams = false
 
 export async function generateStaticParams() {
-  return [{ category: 'components' }]
+  const categorySlugs = await fs.readdir(
+    join(process.cwd(), '/src/data/categories')
+  )
+
+  return categorySlugs.map((categorySlug) => ({
+    category: categorySlug.replace('.mdx', ''),
+  }))
 }
 
 async function getCategory(params) {
@@ -48,7 +54,7 @@ async function getCategory(params) {
 
   const componentItems = await Promise.all(
     componentSlugs
-      .filter((componentSlug) => componentSlug.includes(categorySlug))
+      .filter((componentSlug) => componentSlug.startsWith(`${categorySlug}-`))
       .map(async (componentSlug) => {
         const componentPath = join(componentsPath, componentSlug)
         const componentItem = await fs.readFile(componentPath, 'utf-8')
@@ -67,6 +73,7 @@ async function getCategory(params) {
           slug: componentSlugTrue,
           category: componentData.category,
           emoji: componentData.emoji,
+          glyph: componentData.glyph || '',
           count: componentCount,
         }
       })
@@ -81,6 +88,14 @@ async function getCategory(params) {
 export default async function Page({ params }) {
   const { categoryData, componentItems } = await getCategory(await params)
 
+  const componentCount = componentItems.reduce(
+    (count, componentItem) => count + componentItem.count,
+    0
+  )
+  const categoryHeadline =
+    categoryData.headline ||
+    'responsive and dark mode enabled components to build your AI LLM apps.'
+
   return (
     <>
       <section className="relative isolate overflow-hidden bg-slate-900">
@@ -91,9 +106,10 @@ export default async function Page({ params }) {
             <BrandLogo withText={false} size={'16'} />
 
             <h1 className="mx-auto mt-10 max-w-6xl bg-gradient-to-r from-gray-200/60 via-gray-200 to-gray-200/60 bg-clip-text text-center text-4xl font-bold tracking-tight text-transparent sm:text-5xl md:text-6xl">
-              <span className="underline decoration-blue-600">50+</span>{' '}
-              responsive and dark mode enabled components to build your AI LLM
-              apps.
+              <span className="underline decoration-blue-600">
+                {componentCount}
+              </span>{' '}
+              {categoryHeadline}
             </h1>
           </div>
           <div className="mt-10 sm:mt-20">

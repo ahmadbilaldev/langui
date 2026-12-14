@@ -8,7 +8,7 @@ const eslintConfig = [
       'react-hooks/immutability': 'warn',
     },
   },
-  { ignores: ['.next/**', 'out/**', 'public/**', 'next-env.d.js'] },
+  { ignores: ['.claude/**', '.next/**', 'out/**', 'public/**', 'next-env.d.js'] },
 ]
 
 export default eslintConfig

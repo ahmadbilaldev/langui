@@ -1,0 +1,30 @@
+<!-- Transcript -->
+<div class="w-full space-y-4 font-mono text-sm leading-6 text-slate-800 dark:text-slate-200">
+  <!-- User message -->
+  <div class="flex gap-2 bg-slate-200 px-2 py-1 dark:bg-slate-800">
+    <span class="select-none text-slate-500 dark:text-slate-400" aria-hidden="true">&gt;</span>
+    <p>why does the build fail on a clean checkout?</p>
+  </div>
+  <!-- Assistant message -->
+  <div class="flex gap-2 px-2">
+    <span class="select-none text-blue-600" aria-hidden="true">●</span>
+    <div class="space-y-2">
+      <p>
+        The stylesheet imports <span class="text-blue-600">prism.css</span> after the
+        Tailwind layers, and the bundler rejects an import that is not at the top of the
+        file.
+      </p>
+      <p>Move the import to the first line and the build passes.</p>
+    </div>
+  </div>
+  <!-- User message -->
+  <div class="flex gap-2 bg-slate-200 px-2 py-1 dark:bg-slate-800">
+    <span class="select-none text-slate-500 dark:text-slate-400" aria-hidden="true">&gt;</span>
+    <p>do it</p>
+  </div>
+  <!-- Assistant message -->
+  <div class="flex gap-2 px-2">
+    <span class="select-none text-blue-600" aria-hidden="true">●</span>
+    <p>Done. One file changed, build is green.</p>
+  </div>
+</div>

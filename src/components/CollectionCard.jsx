@@ -43,7 +43,11 @@ export default function CollectionCard({ componentData }) {
               role="img"
               className="mx-2 text-lg text-slate-200 group-hover:text-white sm:text-2xl "
             >
-              {Icon}
+              {Icon || (
+                <span className="font-mono text-base font-bold">
+                  {componentData.glyph}
+                </span>
+              )}
             </span>
           </div>
         </div>
