@@ -1,35 +1,32 @@
-<form>
+<form class="flex w-full items-center gap-x-2">
   <label for="chat-input" class="sr-only">Enter prompt</label>
-  <div class="flex gap-x-2">
-    <input
-      id="chat-input"
-      type="text"
-      class="w-full rounded-lg border border-slate-300 bg-slate-200 p-3 text-sm text-slate-800 shadow-md focus:border-blue-600 focus:outline-none focus:ring-1 focus:ring-blue-600 dark:border-slate-200/10 dark:bg-slate-800 dark:text-slate-200 dark:placeholder-slate-400 dark:focus:border-blue-600 sm:text-base"
-      placeholder="Enter prompt"
-      rows="1"
-      required
-    />
-    <button
-      type="submit"
-      class="rounded-lg border border-transparent bg-blue-600 px-3 py-1 text-slate-200 hover:bg-blue-700 focus:outline-none focus:ring-4 focus:ring-blue-300"
+  <input
+    id="chat-input"
+    type="text"
+    class="h-10 min-w-0 flex-1 rounded-full border border-slate-500 bg-white px-4 text-base text-slate-900 placeholder:text-slate-500 focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 disabled:cursor-not-allowed disabled:opacity-50 dark:bg-slate-900 dark:text-slate-100 dark:placeholder:text-slate-400 dark:focus-visible:ring-blue-500"
+    placeholder="Enter prompt"
+    required
+  />
+  <button
+    type="submit"
+    class="inline-flex h-10 w-10 shrink-0 items-center justify-center gap-x-2 rounded-full bg-blue-600 text-sm font-medium text-white transition-colors hover:bg-blue-700 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600 active:bg-blue-800 disabled:cursor-not-allowed disabled:opacity-50 motion-reduce:transition-none dark:focus-visible:outline-blue-500"
+  >
+    <svg
+      xmlns="http://www.w3.org/2000/svg"
+      class="h-5 w-5"
+      aria-hidden="true"
+      viewBox="0 0 24 24"
+      stroke-width="1.75"
+      stroke="currentColor"
+      fill="none"
+      stroke-linecap="round"
+      stroke-linejoin="round"
     >
-      <svg
-        xmlns="http://www.w3.org/2000/svg"
-        class="h-5 w-5"
-        viewBox="0 0 24 24"
-        stroke-width="2"
-        stroke="currentColor"
-        fill="none"
-        stroke-linecap="round"
-        stroke-linejoin="round"
-      >
-        <path stroke="none" d="M0 0h24v24H0z" fill="none"></path>
-        <path d="M10 14l11 -11"></path>
-        <path
-          d="M21 3l-6.5 18a.55 .55 0 0 1 -1 0l-3.5 -7l-7 -3.5a.55 .55 0 0 1 0 -1l18 -6.5"
-        ></path>
-      </svg>
-      <span class="sr-only">Enter prompt</span>
-    </button>
-  </div>
+      <path d="M10 14l11 -11" />
+      <path
+        d="M21 3l-6.5 18a.55 .55 0 0 1 -1 0l-3.5 -7l-7 -3.5a.55 .55 0 0 1 0 -1l18 -6.5"
+      />
+    </svg>
+    <span class="sr-only">Send message</span>
+  </button>
 </form>

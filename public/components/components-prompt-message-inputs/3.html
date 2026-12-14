@@ -1,33 +1,34 @@
-<form>
+<form class="w-full">
   <label for="chat-input" class="sr-only">Enter your prompt</label>
-  <div class="relative">
+  <div
+    class="flex items-center gap-x-2 rounded-2xl border border-slate-500 bg-white p-2 focus-within:ring-2 focus-within:ring-blue-600 dark:bg-slate-900 dark:focus-within:ring-blue-500"
+  >
     <textarea
       id="chat-input"
-      class="block w-full resize-none rounded-xl border-none bg-slate-200 p-4 pr-16 text-sm text-slate-900 shadow-md focus:outline-none focus:ring-2 focus:ring-blue-600 sm:text-base"
-      placeholder="Enter your prompt"
       rows="1"
+      class="block min-w-0 flex-1 resize-none border-0 bg-transparent px-2 py-1.5 text-base text-slate-900 placeholder:text-slate-500 focus:outline-none dark:text-slate-100 dark:placeholder:text-slate-400"
+      placeholder="Enter your prompt"
       required
     ></textarea>
     <button
       type="submit"
-      class="absolute bottom-2 right-2.5 rounded-lg bg-blue-700 p-2 text-sm font-medium text-slate-200 hover:bg-blue-800 focus:outline-none focus:ring-4 focus:ring-blue-300 sm:text-base"
+      class="inline-flex h-9 w-9 shrink-0 items-center justify-center gap-x-2 rounded-lg bg-blue-600 text-sm font-medium text-white transition-colors hover:bg-blue-700 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600 active:bg-blue-800 disabled:cursor-not-allowed disabled:opacity-50 motion-reduce:transition-none dark:focus-visible:outline-blue-500"
     >
       <svg
         xmlns="http://www.w3.org/2000/svg"
-        class="h-6 w-6"
+        class="h-5 w-5"
         aria-hidden="true"
         viewBox="0 0 24 24"
-        stroke-width="2"
+        stroke-width="1.75"
         stroke="currentColor"
         fill="none"
         stroke-linecap="round"
         stroke-linejoin="round"
       >
-        <path stroke="none" d="M0 0h24v24H0z" fill="none"></path>
-        <path d="M10 14l11 -11"></path>
+        <path d="M10 14l11 -11" />
         <path
           d="M21 3l-6.5 18a.55 .55 0 0 1 -1 0l-3.5 -7l-7 -3.5a.55 .55 0 0 1 0 -1l18 -6.5"
-        ></path>
+        />
       </svg>
       <span class="sr-only">Send message</span>
     </button>

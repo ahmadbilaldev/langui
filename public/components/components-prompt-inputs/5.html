@@ -1,31 +1,30 @@
-<form>
-  <label for="chat-input" class="sr-only">Search chats</label>
-  <div class="flex max-w-3xl gap-x-2">
+<form class="w-full" role="search">
+  <label for="search-chats" class="sr-only">Search chats</label>
+  <div class="flex items-center gap-x-2">
     <input
       id="search-chats"
       type="search"
-      class="w-full rounded-lg border border-slate-300 bg-slate-50 p-3 text-sm text-slate-800 focus:border-blue-600 focus:outline-none focus:ring-1 focus:ring-blue-600 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200 dark:focus:border-blue-600 sm:text-base"
+      class="h-10 w-full rounded-lg border border-slate-500 bg-white px-3 text-sm text-slate-900 placeholder:text-slate-500 focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 disabled:cursor-not-allowed disabled:opacity-50 dark:bg-slate-900 dark:text-slate-100 dark:placeholder:text-slate-400 dark:focus-visible:ring-blue-500"
       placeholder="Search chats"
-      rows="1"
       required
     />
     <button
       type="submit"
-      class="rounded-lg bg-blue-600 px-3 py-1 text-slate-200 hover:bg-blue-700 focus:outline-none focus:ring-4 focus:ring-blue-300"
+      class="inline-flex h-10 w-10 shrink-0 items-center justify-center gap-x-2 rounded-lg bg-blue-600 text-sm font-medium text-white transition-colors hover:bg-blue-700 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600 active:bg-blue-800 disabled:cursor-not-allowed disabled:opacity-50 motion-reduce:transition-none dark:focus-visible:outline-blue-500"
     >
       <svg
         xmlns="http://www.w3.org/2000/svg"
         class="h-5 w-5"
+        aria-hidden="true"
         viewBox="0 0 24 24"
-        stroke-width="2"
+        stroke-width="1.75"
         stroke="currentColor"
         fill="none"
         stroke-linecap="round"
         stroke-linejoin="round"
       >
-        <path stroke="none" d="M0 0h24v24H0z" fill="none"></path>
-        <path d="M10 10m-7 0a7 7 0 1 0 14 0a7 7 0 1 0 -14 0"></path>
-        <path d="M21 21l-6 -6"></path>
+        <path d="M10 10m-7 0a7 7 0 1 0 14 0a7 7 0 1 0 -14 0" />
+        <path d="M21 21l-6 -6" />
       </svg>
       <span class="sr-only">Search chats</span>
     </button>

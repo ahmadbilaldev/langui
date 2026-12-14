@@ -1,32 +1,45 @@
-<section class="max-w-3xl rounded-3xl shadow-xl dark:shadow-none">
+<div
+  class="relative w-full rounded-xl border border-dashed border-slate-500 bg-white transition-colors focus-within:ring-2 focus-within:ring-blue-600 hover:bg-slate-100 active:bg-slate-200 motion-reduce:transition-none dark:bg-slate-900 dark:focus-within:ring-blue-500 dark:hover:bg-slate-800 dark:active:bg-slate-700"
+>
+  <input
+    id="file-input"
+    type="file"
+    accept="image/png, image/jpeg"
+    class="peer absolute inset-0 h-full w-full cursor-pointer opacity-0 file:cursor-pointer focus:outline-none disabled:cursor-not-allowed"
+  />
   <label
     for="file-input"
-    class="flex w-full cursor-pointer flex-col items-center justify-center rounded-xl border-2 border-dashed border-slate-300 bg-slate-100 py-16 text-slate-500 hover:bg-slate-200 dark:border-slate-300/20 dark:bg-slate-900 dark:text-slate-400 dark:hover:bg-slate-800"
+    class="flex flex-col items-center justify-center px-4 py-12 text-center peer-disabled:opacity-50"
   >
-    <div class="flex flex-col items-center justify-center">
+    <span
+      class="flex h-10 w-10 items-center justify-center rounded-full border border-slate-300 bg-white text-slate-600 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-400"
+    >
       <svg
         xmlns="http://www.w3.org/2000/svg"
-        class="mb-3 h-10 w-10"
+        class="h-5 w-5"
+        aria-hidden="true"
         viewBox="0 0 24 24"
-        stroke-width="2"
+        stroke-width="1.75"
         stroke="currentColor"
         fill="none"
         stroke-linecap="round"
         stroke-linejoin="round"
       >
-        <path stroke="none" d="M0 0h24v24H0z" fill="none"></path>
         <path
           d="M7 18a4.6 4.4 0 0 1 0 -9a5 4.5 0 0 1 11 2h1a3.5 3.5 0 0 1 0 7h-1"
-        ></path>
-        <path d="M9 15l3 -3l3 3"></path>
-        <path d="M12 12l0 9"></path>
+        />
+        <path d="M9 15l3 -3l3 3" />
+        <path d="M12 12l0 9" />
       </svg>
-      <p class="mb-2 text-sm">
-        <span class="font-semibold text-blue-600">Click to browse</span> or drag
-        & drop
-      </p>
-      <p class="text-xs">JPG or PNG only. Max size: 25 MB</p>
-    </div>
-    <input id="file-input" type="file" class="hidden" />
+    </span>
+    <span class="mt-3 block text-sm text-slate-600 dark:text-slate-400">
+      <span class="font-medium text-blue-600 dark:text-blue-400"
+        >Click to browse</span
+      >
+      or drag &amp; drop
+    </span>
+    <span class="mt-1 block text-xs text-slate-600 dark:text-slate-400">
+      JPG or PNG only. Max size: 25 MB
+    </span>
   </label>
-</section>
+</div>

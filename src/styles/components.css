@@ -1,3 +1,8 @@
+/* Hallmark · component: library, 56 components in 15 collections · genre: modern-minimal · theme: brand · redesign: full · states: default, hover, focus-visible, active, disabled · contrast: pass · copy: verbatim · v2.0.0 */
+/* Hallmark · finish-review: subagent · 11 findings · 10 resolved 1 partial · gap: the two image prompt cards hold a placeholder well until the owner supplies pictures */
+/* Hallmark · dismissed 74 · the components are stock Tailwind by design: slate and blue-600 from the default palette, so a snippet works when pasted with no config */
+/* Hallmark · answered F1 · the straight quotes sit inside a sample prompt in prompts-cards 2, the owner's own text */
+/* Hallmark · reworded "tier-startup" to "tier-pro" · the Pro button's aria-describedby pointed at tier-pro, an id that did not exist */
 @config "./tailwind/components.config.js";
 
 @tailwind base;

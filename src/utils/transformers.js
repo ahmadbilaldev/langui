@@ -7,7 +7,7 @@ export function componentPreviewHtml(
   const htmlClass = isDarkMode ? 'dark' : 'relative'
   const htmlDirection = isRtl ? 'rtl' : 'ltr'
 
-  return `
+  return `<!DOCTYPE html>
     <html class="${htmlClass}" dir="${htmlDirection}">
       <head>
         <link rel="stylesheet" href="/components.css">
@@ -56,7 +56,7 @@ export function blogPreviewHtml(
 ) {
   const htmlClass = isDarkMode ? 'dark' : 'relative'
 
-  return `
+  return `<!DOCTYPE html>
     <html class="${htmlClass}">
       <head>
         <link rel="stylesheet" href="/blogs.css">

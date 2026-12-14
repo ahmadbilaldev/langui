@@ -1,153 +1,168 @@
 <!-- Prompt cards -->
-<ul role="list" class="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-2">
-  <li class="col-span-1 rounded-lg bg-slate-50 shadow dark:bg-slate-900">
-    <div class="flex w-full items-center justify-between space-x-6 p-6">
-      <button class="group flex-1 truncate">
-        <div class="flex items-center space-x-3">
-          <h3
-            class="truncate text-sm font-medium text-slate-900 transition-colors group-hover:text-blue-600 dark:text-slate-200 dark:group-hover:text-blue-600"
-          >
-            Linux Terminal
-          </h3>
-        </div>
-        <p class="mt-1 truncate text-sm text-slate-500">
-          I want you to act as a linux terminal. I will type commands and you
-          will reply with what the terminal should show.
-        </p>
-      </button>
+<ul role="list" class="grid w-full max-w-3xl grid-cols-1 gap-4 sm:grid-cols-2">
+  <li class="relative">
+    <a
+      href="#"
+      class="block h-full rounded-xl border border-slate-200 bg-white p-4 transition-colors hover:border-slate-300 hover:bg-slate-50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600 active:bg-slate-100 motion-reduce:transition-none dark:border-slate-800 dark:bg-slate-900 dark:hover:border-slate-700 dark:hover:bg-slate-800 dark:focus-visible:outline-blue-500 dark:active:bg-slate-700"
+    >
+      <h3
+        class="pr-16 text-sm font-semibold text-slate-900 dark:text-slate-100"
+      >
+        Linux Terminal
+      </h3>
+      <p class="mt-1 line-clamp-2 text-sm text-slate-600 dark:text-slate-400">
+        I want you to act as a Linux terminal. I will type commands and you will
+        reply with what the terminal should show.
+      </p>
+    </a>
+    <div class="absolute right-2 top-2.5 flex items-center gap-x-1.5">
       <button
-        class="flex flex-shrink-0 flex-col items-center gap-y-1 rounded-lg p-1 text-xs text-slate-900 transition-colors hover:text-blue-600 focus:text-blue-600 dark:text-slate-200"
+        type="button"
+        aria-pressed="true"
+        class="group inline-flex h-8 w-8 items-center justify-center rounded-lg text-slate-600 transition-colors hover:bg-slate-100 hover:text-slate-900 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600 active:bg-slate-200 disabled:cursor-not-allowed disabled:opacity-50 motion-reduce:transition-none dark:text-slate-400 dark:hover:bg-slate-800 dark:hover:text-slate-100 dark:focus-visible:outline-blue-500 dark:active:bg-slate-700"
       >
         <svg
           xmlns="http://www.w3.org/2000/svg"
-          class="h-6 w-6"
+          class="h-5 w-5 group-aria-pressed:fill-current group-aria-pressed:text-blue-600 dark:group-aria-pressed:text-blue-400"
+          aria-hidden="true"
           viewBox="0 0 24 24"
-          stroke-width="2"
+          stroke-width="1.75"
           stroke="currentColor"
           fill="none"
           stroke-linecap="round"
           stroke-linejoin="round"
         >
-          <path stroke="none" d="M0 0h24v24H0z" fill="none"></path>
-          <path
-            d="M9 4h6a2 2 0 0 1 2 2v14l-5 -3l-5 3v-14a2 2 0 0 1 2 -2"
-          ></path>
+          <path d="M9 4h6a2 2 0 0 1 2 2v14l-5 -3l-5 3v-14a2 2 0 0 1 2 -2" />
         </svg>
-        <span>23</span>
+        <span class="sr-only">Bookmark</span>
       </button>
+      <span class="w-6 text-xs tabular-nums text-slate-600 dark:text-slate-400">
+        23
+      </span>
     </div>
   </li>
-  <li class="col-span-1 rounded-lg bg-slate-50 shadow dark:bg-slate-900">
-    <div class="flex w-full items-center justify-between space-x-6 p-6">
-      <button class="group flex-1 truncate">
-        <div class="flex items-center space-x-3">
-          <h3
-            class="truncate text-sm font-medium text-slate-900 transition-colors group-hover:text-blue-600 dark:text-slate-200 dark:group-hover:text-blue-600"
-          >
-            Travel Guide
-          </h3>
-        </div>
-        <p class="mt-1 truncate text-sm text-slate-500">
-          I want you to act as a travel guide. I will write you my location and
-          you will suggest a place to visit near my location.
-        </p>
-      </button>
+  <li class="relative">
+    <a
+      href="#"
+      class="block h-full rounded-xl border border-slate-200 bg-white p-4 transition-colors hover:border-slate-300 hover:bg-slate-50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600 active:bg-slate-100 motion-reduce:transition-none dark:border-slate-800 dark:bg-slate-900 dark:hover:border-slate-700 dark:hover:bg-slate-800 dark:focus-visible:outline-blue-500 dark:active:bg-slate-700"
+    >
+      <h3
+        class="pr-16 text-sm font-semibold text-slate-900 dark:text-slate-100"
+      >
+        Travel Guide
+      </h3>
+      <p class="mt-1 line-clamp-2 text-sm text-slate-600 dark:text-slate-400">
+        I want you to act as a travel guide. I will write you my location and
+        you will suggest a place to visit near my location.
+      </p>
+    </a>
+    <div class="absolute right-2 top-2.5 flex items-center gap-x-1.5">
       <button
-        class="flex flex-shrink-0 flex-col items-center gap-y-1 rounded-lg p-1 text-xs transition-colors hover:text-blue-600 focus:text-blue-600"
+        type="button"
+        aria-pressed="false"
+        class="group inline-flex h-8 w-8 items-center justify-center rounded-lg text-slate-600 transition-colors hover:bg-slate-100 hover:text-slate-900 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600 active:bg-slate-200 disabled:cursor-not-allowed disabled:opacity-50 motion-reduce:transition-none dark:text-slate-400 dark:hover:bg-slate-800 dark:hover:text-slate-100 dark:focus-visible:outline-blue-500 dark:active:bg-slate-700"
       >
         <svg
           xmlns="http://www.w3.org/2000/svg"
-          class="h-6 w-6"
+          class="h-5 w-5 group-aria-pressed:fill-current group-aria-pressed:text-blue-600 dark:group-aria-pressed:text-blue-400"
+          aria-hidden="true"
           viewBox="0 0 24 24"
-          stroke-width="2"
+          stroke-width="1.75"
           stroke="currentColor"
           fill="none"
           stroke-linecap="round"
           stroke-linejoin="round"
         >
-          <path stroke="none" d="M0 0h24v24H0z" fill="none"></path>
-          <path
-            d="M9 4h6a2 2 0 0 1 2 2v14l-5 -3l-5 3v-14a2 2 0 0 1 2 -2"
-          ></path>
+          <path d="M9 4h6a2 2 0 0 1 2 2v14l-5 -3l-5 3v-14a2 2 0 0 1 2 -2" />
         </svg>
-        <span>10</span>
+        <span class="sr-only">Bookmark</span>
       </button>
+      <span class="w-6 text-xs tabular-nums text-slate-600 dark:text-slate-400">
+        10
+      </span>
     </div>
   </li>
-
-  <li class="col-span-1 rounded-lg bg-slate-50 shadow dark:bg-slate-900">
-    <div class="flex w-full items-center justify-between space-x-6 p-6">
-      <button class="group flex-1 truncate">
-        <div class="flex items-center space-x-3">
-          <h3
-            class="truncate text-sm font-medium text-slate-900 transition-colors group-hover:text-blue-600 dark:text-slate-200 dark:group-hover:text-blue-600"
-          >
-            English Pronunciation Helper
-          </h3>
-        </div>
-        <p class="mt-1 truncate text-sm text-slate-500">
-          I want you to act as an English pronunciation assistant for Turkish
-          speaking people. I will write you sentences and you will only answer
-          their pronunciations, and nothing else.
-        </p>
-      </button>
+  <li class="relative">
+    <a
+      href="#"
+      class="block h-full rounded-xl border border-slate-200 bg-white p-4 transition-colors hover:border-slate-300 hover:bg-slate-50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600 active:bg-slate-100 motion-reduce:transition-none dark:border-slate-800 dark:bg-slate-900 dark:hover:border-slate-700 dark:hover:bg-slate-800 dark:focus-visible:outline-blue-500 dark:active:bg-slate-700"
+    >
+      <h3
+        class="pr-16 text-sm font-semibold text-slate-900 dark:text-slate-100"
+      >
+        English Pronunciation Helper
+      </h3>
+      <p class="mt-1 line-clamp-2 text-sm text-slate-600 dark:text-slate-400">
+        I want you to act as an English pronunciation assistant for Turkish
+        speaking people. I will write you sentences and you will only answer
+        their pronunciations, and nothing else.
+      </p>
+    </a>
+    <div class="absolute right-2 top-2.5 flex items-center gap-x-1.5">
       <button
-        class="flex flex-shrink-0 flex-col items-center gap-y-1 rounded-lg p-1 text-xs transition-colors hover:text-blue-600 focus:text-blue-600"
+        type="button"
+        aria-pressed="false"
+        class="group inline-flex h-8 w-8 items-center justify-center rounded-lg text-slate-600 transition-colors hover:bg-slate-100 hover:text-slate-900 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600 active:bg-slate-200 disabled:cursor-not-allowed disabled:opacity-50 motion-reduce:transition-none dark:text-slate-400 dark:hover:bg-slate-800 dark:hover:text-slate-100 dark:focus-visible:outline-blue-500 dark:active:bg-slate-700"
       >
         <svg
           xmlns="http://www.w3.org/2000/svg"
-          class="h-6 w-6"
+          class="h-5 w-5 group-aria-pressed:fill-current group-aria-pressed:text-blue-600 dark:group-aria-pressed:text-blue-400"
+          aria-hidden="true"
           viewBox="0 0 24 24"
-          stroke-width="2"
+          stroke-width="1.75"
           stroke="currentColor"
           fill="none"
           stroke-linecap="round"
           stroke-linejoin="round"
         >
-          <path stroke="none" d="M0 0h24v24H0z" fill="none"></path>
-          <path
-            d="M9 4h6a2 2 0 0 1 2 2v14l-5 -3l-5 3v-14a2 2 0 0 1 2 -2"
-          ></path>
+          <path d="M9 4h6a2 2 0 0 1 2 2v14l-5 -3l-5 3v-14a2 2 0 0 1 2 -2" />
         </svg>
-        <span>4</span>
+        <span class="sr-only">Bookmark</span>
       </button>
+      <span class="w-6 text-xs tabular-nums text-slate-600 dark:text-slate-400">
+        4
+      </span>
     </div>
   </li>
-  <li class="col-span-1 rounded-lg bg-slate-50 shadow dark:bg-slate-900">
-    <div class="flex w-full items-center justify-between space-x-6 p-6">
-      <button class="group flex-1 truncate">
-        <div class="flex items-center space-x-3">
-          <h3
-            class="truncate text-sm font-medium text-slate-900 transition-colors group-hover:text-blue-600 dark:text-slate-200 dark:group-hover:text-blue-600"
-          >
-            Educational Content Creator
-          </h3>
-        </div>
-        <p class="mt-1 truncate text-sm text-slate-500">
-          I want you to act as an educational content creator. You will need to
-          create engaging and informative content
-        </p>
-      </button>
+  <li class="relative">
+    <a
+      href="#"
+      class="block h-full rounded-xl border border-slate-200 bg-white p-4 transition-colors hover:border-slate-300 hover:bg-slate-50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600 active:bg-slate-100 motion-reduce:transition-none dark:border-slate-800 dark:bg-slate-900 dark:hover:border-slate-700 dark:hover:bg-slate-800 dark:focus-visible:outline-blue-500 dark:active:bg-slate-700"
+    >
+      <h3
+        class="pr-16 text-sm font-semibold text-slate-900 dark:text-slate-100"
+      >
+        Educational Content Creator
+      </h3>
+      <p class="mt-1 line-clamp-2 text-sm text-slate-600 dark:text-slate-400">
+        I want you to act as an educational content creator. You will need to
+        create engaging and informative content
+      </p>
+    </a>
+    <div class="absolute right-2 top-2.5 flex items-center gap-x-1.5">
       <button
-        class="flex flex-shrink-0 flex-col items-center gap-y-1 rounded-lg p-1 text-xs transition-colors hover:text-blue-600 focus:text-blue-600"
+        type="button"
+        aria-pressed="false"
+        class="group inline-flex h-8 w-8 items-center justify-center rounded-lg text-slate-600 transition-colors hover:bg-slate-100 hover:text-slate-900 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600 active:bg-slate-200 disabled:cursor-not-allowed disabled:opacity-50 motion-reduce:transition-none dark:text-slate-400 dark:hover:bg-slate-800 dark:hover:text-slate-100 dark:focus-visible:outline-blue-500 dark:active:bg-slate-700"
       >
         <svg
           xmlns="http://www.w3.org/2000/svg"
-          class="h-6 w-6"
+          class="h-5 w-5 group-aria-pressed:fill-current group-aria-pressed:text-blue-600 dark:group-aria-pressed:text-blue-400"
+          aria-hidden="true"
           viewBox="0 0 24 24"
-          stroke-width="2"
+          stroke-width="1.75"
           stroke="currentColor"
           fill="none"
           stroke-linecap="round"
           stroke-linejoin="round"
         >
-          <path stroke="none" d="M0 0h24v24H0z" fill="none"></path>
-          <path
-            d="M9 4h6a2 2 0 0 1 2 2v14l-5 -3l-5 3v-14a2 2 0 0 1 2 -2"
-          ></path>
+          <path d="M9 4h6a2 2 0 0 1 2 2v14l-5 -3l-5 3v-14a2 2 0 0 1 2 -2" />
         </svg>
-        <span>0</span>
+        <span class="sr-only">Bookmark</span>
       </button>
+      <span class="w-6 text-xs tabular-nums text-slate-600 dark:text-slate-400">
+        0
+      </span>
     </div>
   </li>
 </ul>

@@ -1,20 +1,20 @@
-<div class="flex flex-col">
-  <div class="flex justify-center">
-    <div
-      class="rounded-full border border-slate-300 p-1 dark:border-slate-300/20"
-    >
-      <div class="flex text-xs font-semibold leading-5">
-        <button
-          class="w-auto rounded-full bg-blue-600 px-3 py-1 text-slate-200 focus:outline-none"
-        >
-          Monthly
-        </button>
-        <button
-          class="rounded-full px-3 py-1 text-slate-800 focus:outline-none dark:text-slate-200"
-        >
-          Yearly
-        </button>
-      </div>
-    </div>
-  </div>
+<div
+  role="group"
+  aria-label="Billing period"
+  class="inline-flex gap-x-1 rounded-lg border border-slate-200 bg-slate-100 p-1 dark:border-slate-700 dark:bg-slate-800"
+>
+  <button
+    type="button"
+    aria-pressed="true"
+    class="inline-flex h-8 items-center justify-center rounded-md px-3 text-sm font-medium text-slate-600 transition-colors hover:text-slate-900 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600 active:bg-slate-200 disabled:cursor-not-allowed disabled:opacity-50 aria-pressed:bg-white aria-pressed:text-slate-900 motion-reduce:transition-none dark:text-slate-400 dark:hover:text-slate-100 dark:focus-visible:outline-blue-500 dark:active:bg-slate-700 dark:aria-pressed:bg-slate-600 dark:aria-pressed:text-slate-100"
+  >
+    Monthly
+  </button>
+  <button
+    type="button"
+    aria-pressed="false"
+    class="inline-flex h-8 items-center justify-center rounded-md px-3 text-sm font-medium text-slate-600 transition-colors hover:text-slate-900 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600 active:bg-slate-200 disabled:cursor-not-allowed disabled:opacity-50 aria-pressed:bg-white aria-pressed:text-slate-900 motion-reduce:transition-none dark:text-slate-400 dark:hover:text-slate-100 dark:focus-visible:outline-blue-500 dark:active:bg-slate-700 dark:aria-pressed:bg-slate-600 dark:aria-pressed:text-slate-100"
+  >
+    Yearly
+  </button>
 </div>

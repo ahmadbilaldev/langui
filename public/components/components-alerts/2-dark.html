@@ -1,163 +1,190 @@
 <!-- Success -->
 <div
   role="alert"
-  class="flex w-full max-w-md items-start justify-between rounded-xl bg-slate-50 p-4 text-slate-800 shadow-xl dark:bg-slate-800 dark:text-slate-50"
+  class="flex w-full max-w-md items-start gap-x-3 rounded-xl border border-slate-200 bg-white p-4 text-slate-900 shadow-lg dark:border-slate-800 dark:bg-slate-900 dark:text-slate-100"
 >
-  <div class="flex gap-2 text-green-500 sm:gap-4">
-    <span
-      ><svg
-        xmlns="http://www.w3.org/2000/svg"
-        class="icon icon-tabler icon-tabler-circle-check"
-        width="24"
-        height="24"
-        viewBox="0 0 24 24"
-        stroke-width="2"
-        stroke="currentColor"
-        fill="none"
-        stroke-linecap="round"
-        stroke-linejoin="round"
-      >
-        <path stroke="none" d="M0 0h24v24H0z" fill="none"></path>
-        <path d="M12 12m-9 0a9 9 0 1 0 18 0a9 9 0 1 0 -18 0"></path>
-        <path d="M9 12l2 2l4 -4"></path>
-      </svg>
-    </span>
-    <div class="flex items-start gap-4">
-      <div class="flex-1">
-        <strong class="block font-medium">Changes saved</strong>
+  <svg
+    xmlns="http://www.w3.org/2000/svg"
+    class="mt-0.5 h-5 w-5 shrink-0 text-green-600 dark:text-green-400"
+    aria-hidden="true"
+    viewBox="0 0 24 24"
+    stroke-width="1.75"
+    stroke="currentColor"
+    fill="none"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  >
+    <path d="M12 12m-9 0a9 9 0 1 0 18 0a9 9 0 1 0 -18 0" />
+    <path d="M9 12l2 2l4 -4" />
+  </svg>
+  <div class="flex-1">
+    <strong class="block text-sm font-medium">Changes saved</strong>
 
-        <p class="mt-2 text-sm text-slate-500 dark:text-slate-300">
-          Your API key have been added successfully.
-        </p>
-      </div>
+    <p class="mt-1 text-sm text-slate-600 dark:text-slate-400">
+      Your API key has been added successfully.
+    </p>
+
+    <div class="mt-3 flex flex-wrap gap-2">
+      <button
+        type="button"
+        class="inline-flex h-8 items-center justify-center gap-x-2 rounded-lg bg-blue-600 px-3 text-sm font-medium text-white transition-colors hover:bg-blue-700 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600 active:bg-blue-800 disabled:cursor-not-allowed disabled:opacity-50 motion-reduce:transition-none dark:focus-visible:outline-blue-500"
+      >
+        View key
+      </button>
+      <button
+        type="button"
+        class="inline-flex h-8 items-center justify-center gap-x-2 rounded-lg border border-slate-300 bg-white px-3 text-sm font-medium text-slate-900 transition-colors hover:bg-slate-100 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600 active:bg-slate-200 disabled:cursor-not-allowed disabled:opacity-50 motion-reduce:transition-none dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100 dark:hover:bg-slate-800 dark:focus-visible:outline-blue-500 dark:active:bg-slate-700"
+      >
+        Undo
+      </button>
     </div>
   </div>
   <button
-    class="text-slate-500 transition hover:text-slate-600 dark:text-slate-400 dark:hover:text-slate-500"
+    type="button"
+    class="-m-1.5 inline-flex h-8 w-8 items-center justify-center rounded-lg text-slate-600 transition-colors hover:bg-slate-100 hover:text-slate-900 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600 active:bg-slate-200 disabled:cursor-not-allowed disabled:opacity-50 motion-reduce:transition-none dark:text-slate-400 dark:hover:bg-slate-800 dark:hover:text-slate-100 dark:focus-visible:outline-blue-500 dark:active:bg-slate-700"
   >
     <span class="sr-only">Dismiss popup</span>
     <svg
       xmlns="http://www.w3.org/2000/svg"
-      fill="none"
+      class="h-4 w-4"
+      aria-hidden="true"
       viewBox="0 0 24 24"
-      stroke-width="2"
+      stroke-width="1.75"
       stroke="currentColor"
-      class="h-5 w-5"
+      fill="none"
+      stroke-linecap="round"
+      stroke-linejoin="round"
     >
-      <path
-        stroke-linecap="round"
-        stroke-linejoin="round"
-        d="M6 18L18 6M6 6l12 12"
-      />
+      <path d="M18 6l-12 12" />
+      <path d="M6 6l12 12" />
     </svg>
   </button>
 </div>
 <!-- Warning -->
 <div
   role="alert"
-  class="flex w-full max-w-md items-start justify-between rounded-xl bg-slate-50 p-4 text-slate-800 shadow-xl dark:bg-slate-800 dark:text-slate-50"
+  class="flex w-full max-w-md items-start gap-x-3 rounded-xl border border-slate-200 bg-white p-4 text-slate-900 shadow-lg dark:border-slate-800 dark:bg-slate-900 dark:text-slate-100"
 >
-  <div class="flex gap-2 text-amber-500 sm:gap-4">
-    <span
-      ><svg
-        xmlns="http://www.w3.org/2000/svg"
-        class="icon icon-tabler icon-tabler-circle-check"
-        width="24"
-        height="24"
-        viewBox="0 0 24 24"
-        stroke-width="2"
-        stroke="currentColor"
-        fill="none"
-        stroke-linecap="round"
-        stroke-linejoin="round"
-      >
-        <path stroke="none" d="M0 0h24v24H0z" fill="none"></path>
-        <path d="M3 12a9 9 0 1 0 18 0a9 9 0 0 0 -18 0"></path>
-        <path d="M12 8v4"></path>
-        <path d="M12 16h.01"></path>
-      </svg>
-    </span>
-    <div class="flex items-start gap-4">
-      <div class="flex-1">
-        <strong class="block font-medium">Warning</strong>
+  <svg
+    xmlns="http://www.w3.org/2000/svg"
+    class="mt-0.5 h-5 w-5 shrink-0 text-amber-600 dark:text-amber-400"
+    aria-hidden="true"
+    viewBox="0 0 24 24"
+    stroke-width="1.75"
+    stroke="currentColor"
+    fill="none"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  >
+    <path d="M12 9v4" />
+    <path
+      d="M10.363 3.591l-8.106 13.534a1.914 1.914 0 0 0 1.636 2.871h16.214a1.914 1.914 0 0 0 1.636 -2.87l-8.106 -13.536a1.914 1.914 0 0 0 -3.274 0z"
+    />
+    <path d="M12 16h.01" />
+  </svg>
+  <div class="flex-1">
+    <strong class="block text-sm font-medium">Warning</strong>
 
-        <p class="mt-2 text-sm text-slate-500 dark:text-slate-300">
-          You have only 200 tokens left in the account.
-        </p>
-      </div>
+    <p class="mt-1 text-sm text-slate-600 dark:text-slate-400">
+      You have only 200 tokens left in the account.
+    </p>
+
+    <div class="mt-3 flex flex-wrap gap-2">
+      <button
+        type="button"
+        class="inline-flex h-8 items-center justify-center gap-x-2 rounded-lg bg-blue-600 px-3 text-sm font-medium text-white transition-colors hover:bg-blue-700 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600 active:bg-blue-800 disabled:cursor-not-allowed disabled:opacity-50 motion-reduce:transition-none dark:focus-visible:outline-blue-500"
+      >
+        Buy tokens
+      </button>
+      <button
+        type="button"
+        class="inline-flex h-8 items-center justify-center gap-x-2 rounded-lg border border-slate-300 bg-white px-3 text-sm font-medium text-slate-900 transition-colors hover:bg-slate-100 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600 active:bg-slate-200 disabled:cursor-not-allowed disabled:opacity-50 motion-reduce:transition-none dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100 dark:hover:bg-slate-800 dark:focus-visible:outline-blue-500 dark:active:bg-slate-700"
+      >
+        Not now
+      </button>
     </div>
   </div>
   <button
-    class="text-slate-500 transition hover:text-slate-600 dark:text-slate-400 dark:hover:text-slate-500"
+    type="button"
+    class="-m-1.5 inline-flex h-8 w-8 items-center justify-center rounded-lg text-slate-600 transition-colors hover:bg-slate-100 hover:text-slate-900 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600 active:bg-slate-200 disabled:cursor-not-allowed disabled:opacity-50 motion-reduce:transition-none dark:text-slate-400 dark:hover:bg-slate-800 dark:hover:text-slate-100 dark:focus-visible:outline-blue-500 dark:active:bg-slate-700"
   >
     <span class="sr-only">Dismiss popup</span>
     <svg
       xmlns="http://www.w3.org/2000/svg"
-      fill="none"
+      class="h-4 w-4"
+      aria-hidden="true"
       viewBox="0 0 24 24"
-      stroke-width="2"
+      stroke-width="1.75"
       stroke="currentColor"
-      class="h-5 w-5"
+      fill="none"
+      stroke-linecap="round"
+      stroke-linejoin="round"
     >
-      <path
-        stroke-linecap="round"
-        stroke-linejoin="round"
-        d="M6 18L18 6M6 6l12 12"
-      />
+      <path d="M18 6l-12 12" />
+      <path d="M6 6l12 12" />
     </svg>
   </button>
 </div>
 <!-- Error -->
 <div
   role="alert"
-  class="flex w-full max-w-md items-start justify-between rounded-xl bg-slate-50 p-4 text-slate-800 shadow-xl dark:bg-slate-800 dark:text-slate-50"
+  class="flex w-full max-w-md items-start gap-x-3 rounded-xl border border-slate-200 bg-white p-4 text-slate-900 shadow-lg dark:border-slate-800 dark:bg-slate-900 dark:text-slate-100"
 >
-  <div class="flex gap-2 text-red-500 sm:gap-4">
-    <span
-      ><svg
-        xmlns="http://www.w3.org/2000/svg"
-        class="icon icon-tabler icon-tabler-circle-check"
-        width="24"
-        height="24"
-        viewBox="0 0 24 24"
-        stroke-width="2"
-        stroke="currentColor"
-        fill="none"
-        stroke-linecap="round"
-        stroke-linejoin="round"
-      >
-        <path stroke="none" d="M0 0h24v24H0z" fill="none"></path>
-        <path d="M12 12m-9 0a9 9 0 1 0 18 0a9 9 0 1 0 -18 0"></path>
-        <path d="M10 10l4 4m0 -4l-4 4"></path>
-      </svg>
-    </span>
-    <div class="flex items-start gap-4">
-      <div class="flex-1">
-        <strong class="block font-medium">Error</strong>
+  <svg
+    xmlns="http://www.w3.org/2000/svg"
+    class="mt-0.5 h-5 w-5 shrink-0 text-red-600 dark:text-red-400"
+    aria-hidden="true"
+    viewBox="0 0 24 24"
+    stroke-width="1.75"
+    stroke="currentColor"
+    fill="none"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  >
+    <path d="M12 12m-9 0a9 9 0 1 0 18 0a9 9 0 1 0 -18 0" />
+    <path d="M12 8v4" />
+    <path d="M12 16h.01" />
+  </svg>
+  <div class="flex-1">
+    <strong class="block text-sm font-medium">Error</strong>
 
-        <p class="mt-2 text-sm text-slate-500 dark:text-slate-300">
-          The specified model was not found. Try another model.
-        </p>
-      </div>
+    <p class="mt-1 text-sm text-slate-600 dark:text-slate-400">
+      The specified model was not found. Try another model.
+    </p>
+
+    <div class="mt-3 flex flex-wrap gap-2">
+      <button
+        type="button"
+        class="inline-flex h-8 items-center justify-center gap-x-2 rounded-lg bg-blue-600 px-3 text-sm font-medium text-white transition-colors hover:bg-blue-700 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600 active:bg-blue-800 disabled:cursor-not-allowed disabled:opacity-50 motion-reduce:transition-none dark:focus-visible:outline-blue-500"
+      >
+        Change model
+      </button>
+      <button
+        type="button"
+        class="inline-flex h-8 items-center justify-center gap-x-2 rounded-lg border border-slate-300 bg-white px-3 text-sm font-medium text-slate-900 transition-colors hover:bg-slate-100 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600 active:bg-slate-200 disabled:cursor-not-allowed disabled:opacity-50 motion-reduce:transition-none dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100 dark:hover:bg-slate-800 dark:focus-visible:outline-blue-500 dark:active:bg-slate-700"
+      >
+        Try again
+      </button>
     </div>
   </div>
   <button
-    class="text-slate-500 transition hover:text-slate-600 dark:text-slate-400 dark:hover:text-slate-500"
+    type="button"
+    class="-m-1.5 inline-flex h-8 w-8 items-center justify-center rounded-lg text-slate-600 transition-colors hover:bg-slate-100 hover:text-slate-900 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600 active:bg-slate-200 disabled:cursor-not-allowed disabled:opacity-50 motion-reduce:transition-none dark:text-slate-400 dark:hover:bg-slate-800 dark:hover:text-slate-100 dark:focus-visible:outline-blue-500 dark:active:bg-slate-700"
   >
     <span class="sr-only">Dismiss popup</span>
     <svg
       xmlns="http://www.w3.org/2000/svg"
-      fill="none"
+      class="h-4 w-4"
+      aria-hidden="true"
       viewBox="0 0 24 24"
-      stroke-width="2"
+      stroke-width="1.75"
       stroke="currentColor"
-      class="h-5 w-5"
+      fill="none"
+      stroke-linecap="round"
+      stroke-linejoin="round"
     >
-      <path
-        stroke-linecap="round"
-        stroke-linejoin="round"
-        d="M6 18L18 6M6 6l12 12"
-      />
+      <path d="M18 6l-12 12" />
+      <path d="M6 6l12 12" />
     </svg>
   </button>
 </div>

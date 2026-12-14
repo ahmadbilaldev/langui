@@ -27,7 +27,24 @@ export default function CollectionThumb({ thumbHtml, thumbTitle }) {
     const frameWidth = frame.clientWidth
     const frameHeight = frame.clientHeight
 
+    // Only a component that is narrow by nature (a badge, a pair of buttons)
+    // is enlarged. One that fills its width would just be squeezed.
+    iframe.style.width = `${frameWidth}px`
+
+    const contentEdges = [
+      ...(iframe.contentDocument.body.firstElementChild?.children || []),
+    ].map((child) => child.getBoundingClientRect())
+    const contentWidth = contentEdges.length
+      ? Math.max(...contentEdges.map((edge) => edge.right)) -
+        Math.min(...contentEdges.map((edge) => edge.left))
+      : frameWidth
+    const isNarrow = contentWidth <= frameWidth * 0.62
+
     for (const thumbScale of thumbScales) {
+      if (thumbScale > 1 && !isNarrow) {
+        continue
+      }
+
       iframe.style.width = `${frameWidth / thumbScale}px`
       iframe.style.height = '0px'
 

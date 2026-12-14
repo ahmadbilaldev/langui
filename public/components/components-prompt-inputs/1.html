@@ -1,62 +1,58 @@
-<form>
-  <div class="mb-4 w-full max-w-3xl rounded-lg bg-slate-200 dark:bg-slate-900">
-    <div
-      class="rounded-lg rounded-b-none border border-slate-300 bg-slate-50 px-2 py-2 dark:border-slate-700 dark:bg-slate-800"
-    >
-      <label for="prompt-input" class="sr-only">Enter your prompt</label>
-      <textarea
-        id="prompt-input"
-        rows="4"
-        class="w-full border-0 bg-slate-50 px-0 text-base text-slate-900 focus:outline-none dark:bg-slate-800 dark:text-slate-200 dark:placeholder-slate-400"
-        placeholder="Enter your prompt"
-        required
-      ></textarea>
-    </div>
-    <div class="ml-2 flex items-center py-2">
-      <div>
-        <button
-          type="submit"
-          class="inline-flex items-center gap-x-2 rounded-lg bg-blue-600 px-4 py-2.5 text-center text-base font-medium text-slate-50 hover:bg-blue-800 focus:ring-4 focus:ring-blue-200 dark:focus:ring-blue-900"
+<form class="w-full">
+  <div
+    class="rounded-2xl border border-slate-500 bg-white focus-within:ring-2 focus-within:ring-blue-600 dark:bg-slate-900 dark:focus-within:ring-blue-500"
+  >
+    <label for="prompt-input" class="sr-only">Enter your prompt</label>
+    <textarea
+      id="prompt-input"
+      rows="6"
+      class="block w-full resize-none rounded-t-2xl border-0 bg-transparent px-4 pb-2 pt-4 text-base text-slate-900 placeholder:text-slate-500 focus:outline-none dark:text-slate-100 dark:placeholder:text-slate-400"
+      placeholder="Enter your prompt"
+      required
+    ></textarea>
+    <div class="flex flex-wrap items-center justify-end gap-2 px-2 pb-2">
+      <button
+        type="button"
+        class="inline-flex h-9 items-center justify-center gap-x-2 rounded-lg border border-slate-300 bg-white px-3.5 text-sm font-medium text-slate-900 transition-colors hover:bg-slate-100 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600 active:bg-slate-200 disabled:cursor-not-allowed disabled:opacity-50 motion-reduce:transition-none dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100 dark:hover:bg-slate-800 dark:focus-visible:outline-blue-500 dark:active:bg-slate-700"
+      >
+        Cancel
+        <svg
+          xmlns="http://www.w3.org/2000/svg"
+          class="h-4 w-4"
+          aria-hidden="true"
+          viewBox="0 0 24 24"
+          stroke-width="1.75"
+          stroke="currentColor"
+          fill="none"
+          stroke-linecap="round"
+          stroke-linejoin="round"
         >
-          Generate
-          <svg
-            xmlns="http://www.w3.org/2000/svg"
-            class="h-4 w-4"
-            viewBox="0 0 24 24"
-            stroke-width="2"
-            stroke="currentColor"
-            fill="none"
-            stroke-linecap="round"
-            stroke-linejoin="round"
-          >
-            <path stroke="none" d="M0 0h24v24H0z" fill="none"></path>
-            <path d="M10 14l11 -11"></path>
-            <path
-              d="M21 3l-6.5 18a.55 .55 0 0 1 -1 0l-3.5 -7l-7 -3.5a.55 .55 0 0 1 0 -1l18 -6.5"
-            ></path>
-          </svg>
-        </button>
-        <button
-          type="button"
-          class="ml-2 inline-flex items-center gap-x-2 rounded-lg bg-slate-700 px-4 py-2.5 text-center text-base font-medium text-slate-50 hover:bg-blue-600 focus:ring-4 focus:ring-blue-200 dark:focus:ring-blue-900"
+          <path d="M18 6l-12 12" />
+          <path d="M6 6l12 12" />
+        </svg>
+      </button>
+      <button
+        type="submit"
+        class="inline-flex h-9 items-center justify-center gap-x-2 rounded-lg bg-blue-600 px-3.5 text-sm font-medium text-white transition-colors hover:bg-blue-700 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600 active:bg-blue-800 disabled:cursor-not-allowed disabled:opacity-50 motion-reduce:transition-none dark:focus-visible:outline-blue-500"
+      >
+        Generate
+        <svg
+          xmlns="http://www.w3.org/2000/svg"
+          class="h-4 w-4"
+          aria-hidden="true"
+          viewBox="0 0 24 24"
+          stroke-width="1.75"
+          stroke="currentColor"
+          fill="none"
+          stroke-linecap="round"
+          stroke-linejoin="round"
         >
-          Cancel
-          <svg
-            xmlns="http://www.w3.org/2000/svg"
-            class="h-4 w-4"
-            viewBox="0 0 24 24"
-            stroke-width="2"
-            stroke="currentColor"
-            fill="none"
-            stroke-linecap="round"
-            stroke-linejoin="round"
-          >
-            <path stroke="none" d="M0 0h24v24H0z" fill="none"></path>
-            <path d="M18 6l-12 12"></path>
-            <path d="M6 6l12 12"></path>
-          </svg>
-        </button>
-      </div>
+          <path d="M10 14l11 -11" />
+          <path
+            d="M21 3l-6.5 18a.55 .55 0 0 1 -1 0l-3.5 -7l-7 -3.5a.55 .55 0 0 1 0 -1l18 -6.5"
+          />
+        </svg>
+      </button>
     </div>
   </div>
 </form>

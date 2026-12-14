@@ -43,5 +43,49 @@ Four reflex gates are waived on the record in `site.css`, as choices rather than
 - 59: one 64px seam, between a category page's head and the grid it titles.
 - 78: on a category page the only h2s are tile titles, set as item titles.
 
+## Library components
+
+The components in `public/components/components-*` are the product: Tailwind markup people copy into their own projects. They follow the rules below, and `public/components/components-buttons/1.html`, `components-badges/2.html`, `components-alerts/1.html`, `components-prompt-inputs/2.html` and `components-prompt-messages/1.html` are the reference builds.
+
+**What never changes:** stock Tailwind utilities only (no custom classes, tokens, CSS or config), so a snippet works when pasted. Slate and blue-600 are the palette; green, amber and red appear only as status. Every component works in light and dark from one file (`N.html` and `N-dark.html` are identical). Each component keeps its purpose, its title and its sample text.
+
+**Surfaces**
+- Panel (card, container, composer, alert): `rounded-xl border border-slate-200 bg-white dark:border-slate-800 dark:bg-slate-900`. Flat: no shadow, except `shadow-lg` on something that floats (an alert, a menu).
+- Well (hover, selected row, quiet fill): `bg-slate-100 dark:bg-slate-800`. Alternate row: `bg-slate-50 dark:bg-slate-950/40`.
+- Rules: `border-slate-200 dark:border-slate-800`, or `divide-y divide-slate-200 dark:divide-slate-800`.
+- Text: `text-slate-900 dark:text-slate-100`; secondary `text-slate-600 dark:text-slate-400`; placeholder `placeholder:text-slate-500 dark:placeholder:text-slate-400`; accent text `text-blue-600 dark:text-blue-400`.
+- Status: icon or text `text-green-600 dark:text-green-400` (amber, red alike); soft fill `bg-green-500/10 text-green-700 dark:text-green-400`.
+
+**Shape and type**
+- Radius: `rounded-lg` controls, `rounded-xl` panels, `rounded-2xl` composers and message bubbles, `rounded-full` chips, badges and avatars. Never bare `rounded`.
+- Heights: buttons and inputs `h-10` (or `h-9`), small `h-8`; icon buttons `h-9 w-9` (or `h-8 w-8`). Nothing interactive under 32px.
+- Type: `text-sm` for UI, `text-base leading-7` for message prose from `sm:` up; `font-medium` for buttons and labels, `font-semibold` for titles. Sentence case, no uppercase, no tracking, nothing under 12px.
+
+**Controls** (every button has `type`, a hover, an active and a focus-visible state)
+- Focus ring, on every button and link: `focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600 dark:focus-visible:outline-blue-500`.
+- Shared button base: `inline-flex items-center justify-center gap-x-2 rounded-lg text-sm font-medium transition-colors motion-reduce:transition-none disabled:cursor-not-allowed disabled:opacity-50` plus the focus ring.
+- Primary: base + `bg-blue-600 text-white hover:bg-blue-700 active:bg-blue-800`. One primary per component.
+- Bordered (the outlined one, used for most second actions): base + `border border-slate-300 bg-white text-slate-900 hover:bg-slate-100 active:bg-slate-200 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100 dark:hover:bg-slate-800 dark:active:bg-slate-700`.
+- Icon button: `inline-flex h-9 w-9 items-center justify-center rounded-lg text-slate-600 transition-colors hover:bg-slate-100 hover:text-slate-900 active:bg-slate-200 motion-reduce:transition-none disabled:cursor-not-allowed disabled:opacity-50 dark:text-slate-400 dark:hover:bg-slate-800 dark:hover:text-slate-100 dark:active:bg-slate-700` plus the focus ring, with `<span class="sr-only">` naming it.
+- Field (input, select): `h-10 w-full rounded-lg border border-slate-500 bg-white px-3 text-sm text-slate-900 placeholder:text-slate-500 focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 disabled:cursor-not-allowed disabled:opacity-50 dark:bg-slate-900 dark:text-slate-100 dark:placeholder:text-slate-400 dark:focus-visible:ring-blue-500`. The edge is slate-500 in both modes so it reads at 3:1. Every field has a `<label for>` (sr-only is fine).
+- Composer (a textarea with its tools in one box): wrapper `rounded-2xl border border-slate-500 bg-white focus-within:ring-2 focus-within:ring-blue-600 dark:bg-slate-900 dark:focus-within:ring-blue-500`; the textarea inside is borderless and transparent with `focus:outline-none`; tools sit left, the send action right.
+- Secondary (the filled one): base + `bg-slate-200 text-slate-900 hover:bg-slate-300 active:bg-slate-400 dark:bg-slate-800 dark:text-slate-100 dark:hover:bg-slate-700 dark:active:bg-slate-600`. Slate-200, not slate-100, so it shows on a slate-100 page as well as a white one.
+- Chip: `inline-flex h-8 items-center gap-x-1.5 rounded-full border border-slate-300 bg-white px-3 text-sm text-slate-700 transition-colors hover:bg-slate-100 active:bg-slate-200 motion-reduce:transition-none disabled:cursor-not-allowed disabled:opacity-50 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-300 dark:hover:bg-slate-800 dark:active:bg-slate-700` plus the focus ring.
+- Badge: `inline-flex items-center gap-x-1.5 rounded-full px-2.5 py-1 text-xs font-medium` with a soft fill; neutral is `bg-slate-100 text-slate-700 dark:bg-slate-800 dark:text-slate-300`.
+- Switch: a hidden `peer sr-only` checkbox with a track (`bg-slate-500` when off, `peer-checked:bg-blue-600`) that carries the focus ring as `peer-focus-visible:outline peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-blue-600`, moves its knob with `after:transition-transform` and stops it with `motion-reduce:after:transition-none`.
+
+- Segmented control (two or three exclusive choices): a bordered `bg-slate-100 dark:bg-slate-800` track of `type="button"` buttons that carry `aria-pressed`; the pressed look comes from `aria-pressed:` variants, so every button has the same classes.
+- Selects: the field edge and `focus-within:ring-2` sit on a wrapper and the `<select>` inside is borderless, so the native arrow keeps clear of the border.
+
+**Icons, avatars, sample content**
+- Icons are the Tabler outline paths already in each file, at `stroke-width="1.75"`, `h-5 w-5` (or `h-4 w-4` inside chips and small buttons), always `aria-hidden="true"`. Never an emoji, never a path drawn from memory.
+- Avatars are never images. A person is initials: `flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-slate-200 text-xs font-medium text-slate-700 dark:bg-slate-700 dark:text-slate-200`. The assistant is the sparkles icon in `bg-blue-600 text-white`.
+- The sample person is John Doe, `john@example.com`, initials JD (the owner's choice; the name stays). No remote URLs of any kind: links are `href="#"`.
+
+**Markup that survives the JSX tab**
+- Void elements are self-closed (`<input />`, `<path />`, `<br />`). No `style`, `tabindex`, `autocomplete`, `checked`, `selected`, `maxlength` or `readonly` attributes. Ids are unique in a file and every `for` has its `id`.
+- Only utilities that mean the same in Tailwind 3 and 4: explicit steps (`rounded-lg`, `shadow-lg`, `ring-2`), `shrink-0` and `grow`, slash opacity (`bg-blue-600/10`).
+- Motion is `transition-colors` or `transition-transform` with `motion-reduce:transition-none`; any `animate-*` carries `motion-reduce:animate-none`.
+
 ## Exports
 `tokens.css` in this project, with the Tailwind v3 theme extension in `src/styles/tailwind/site.config.js`. DTCG or shadcn blocks are added here on request.

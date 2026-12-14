@@ -2,224 +2,288 @@
 <div class="flex h-[97vh] w-full flex-col">
   <!-- Prompt Messages -->
   <div
-    class="flex-1 space-y-6 overflow-y-auto rounded-xl bg-slate-200 p-4 text-sm leading-6 text-slate-900 shadow-sm dark:bg-slate-900 dark:text-slate-300 sm:text-base sm:leading-7"
+    class="flex-1 space-y-4 overflow-y-auto rounded-xl border border-slate-200 bg-white p-4 text-sm leading-6 text-slate-900 sm:p-6 sm:text-base sm:leading-7 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-100"
   >
-    <div class="flex items-start">
-      <img
-        class="mr-2 h-8 w-8 rounded-full"
-        src="https://dummyimage.com/128x128/363536/ffffff&text=J"
-      />
-      <div
-        class="flex rounded-b-xl rounded-tr-xl bg-slate-50 p-4 dark:bg-slate-800 sm:max-w-md md:max-w-2xl"
+    <!-- User message -->
+    <div class="flex items-start justify-end gap-x-2 pl-6 sm:gap-x-3">
+      <p
+        class="max-w-lg rounded-2xl bg-slate-100 px-4 py-3 lg:max-w-2xl dark:bg-slate-800"
       >
-        <p>Explain quantum computing in simple terms</p>
-      </div>
+        Explain quantum computing in simple terms
+      </p>
+      <span
+        class="mt-2 flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-slate-200 text-xs font-medium text-slate-700 sm:mt-2.5 dark:bg-slate-700 dark:text-slate-200"
+        aria-hidden="true"
+        >JD</span
+      >
     </div>
-    <div class="flex flex-row-reverse items-start">
-      <img
-        class="ml-2 h-8 w-8 rounded-full"
-        src="https://dummyimage.com/128x128/354ea1/ffffff&text=G"
-      />
-
-      <div
-        class="flex min-h-[85px] rounded-b-xl rounded-tl-xl bg-slate-50 p-4 dark:bg-slate-800 sm:min-h-0 sm:max-w-md md:max-w-2xl"
-      >
-        <p>
-          Certainly! Quantum computing is a new type of computing that relies on
-          the principles of quantum physics. Traditional computers, like the one
-          you might be using right now, use bits to store and process
-          information. These bits can represent either a 0 or a 1. In contrast,
-          quantum computers use quantum bits, or qubits.<br /><br />
-          Unlike bits, qubits can represent not only a 0 or a 1 but also a
-          superposition of both states simultaneously. This means that a qubit
-          can be in multiple states at once, which allows quantum computers to
-          perform certain calculations much faster and more efficiently
-        </p>
-      </div>
-      <div
-        class="mr-2 mt-1 flex flex-col-reverse gap-2 text-slate-500 sm:flex-row"
-      >
-        <button class="hover:text-blue-600" type="button">
-          <svg
-            xmlns="http://www.w3.org/2000/svg"
-            class="h-5 w-5"
-            viewBox="0 0 24 24"
-            stroke-width="2"
-            stroke="currentColor"
-            fill="none"
-            stroke-linecap="round"
-            stroke-linejoin="round"
-          >
-            <path stroke="none" d="M0 0h24v24H0z" fill="none"></path>
-            <path
-              d="M8 8m0 2a2 2 0 0 1 2 -2h8a2 2 0 0 1 2 2v8a2 2 0 0 1 -2 2h-8a2 2 0 0 1 -2 -2z"
-            ></path>
-            <path
-              d="M16 8v-2a2 2 0 0 0 -2 -2h-8a2 2 0 0 0 -2 2v8a2 2 0 0 0 2 2h2"
-            ></path>
-          </svg>
-        </button>
-        <button class="hover:text-blue-600" type="button">
-          <svg
-            xmlns="http://www.w3.org/2000/svg"
-            class="h-5 w-5"
-            viewBox="0 0 24 24"
-            stroke-width="2"
-            stroke="currentColor"
-            fill="none"
-            stroke-linecap="round"
-            stroke-linejoin="round"
-          >
-            <path stroke="none" d="M0 0h24v24H0z" fill="none"></path>
-            <path
-              d="M7 13v-8a1 1 0 0 0 -1 -1h-2a1 1 0 0 0 -1 1v7a1 1 0 0 0 1 1h3a4 4 0 0 1 4 4v1a2 2 0 0 0 4 0v-5h3a2 2 0 0 0 2 -2l-1 -5a2 3 0 0 0 -2 -2h-7a3 3 0 0 0 -3 3"
-            ></path>
-          </svg>
-        </button>
-        <button class="hover:text-blue-600">
-          <svg
-            xmlns="http://www.w3.org/2000/svg"
-            class="h-5 w-5"
-            viewBox="0 0 24 24"
-            stroke-width="2"
-            stroke="currentColor"
-            fill="none"
-            stroke-linecap="round"
-            stroke-linejoin="round"
-          >
-            <path stroke="none" d="M0 0h24v24H0z" fill="none"></path>
-            <path
-              d="M7 11v8a1 1 0 0 1 -1 1h-2a1 1 0 0 1 -1 -1v-7a1 1 0 0 1 1 -1h3a4 4 0 0 0 4 -4v-1a2 2 0 0 1 4 0v5h3a2 2 0 0 1 2 2l-1 5a2 3 0 0 1 -2 2h-7a3 3 0 0 1 -3 -3"
-            ></path>
-          </svg>
-        </button>
-      </div>
-    </div>
-    <div class="flex items-start">
-      <img
-        class="mr-2 h-8 w-8 rounded-full"
-        src="https://dummyimage.com/128x128/363536/ffffff&text=J"
-      />
-      <div
-        class="flex rounded-b-xl rounded-tr-xl bg-slate-50 p-4 dark:bg-slate-800 sm:max-w-md md:max-w-2xl"
-      >
-        <p>What are three great applications of quantum computing?</p>
-      </div>
-    </div>
-    <div class="flex flex-row-reverse items-start">
-      <img
-        class="ml-2 h-8 w-8 rounded-full"
-        src="https://dummyimage.com/128x128/354ea1/ffffff&text=G"
-      />
-      <div
-        class="flex min-h-[85px] rounded-b-xl rounded-tl-xl bg-slate-50 p-4 dark:bg-slate-800 sm:min-h-0 sm:max-w-md md:max-w-2xl"
-      >
-        <p>
-          Three great applications of quantum computing are: Optimization of
-          complex problems, Drug Discovery and Cryptography.
-        </p>
-      </div>
-      <div
-        class="mr-2 mt-1 flex flex-col-reverse gap-2 text-slate-500 sm:flex-row"
-      >
-        <button class="hover:text-blue-600" type="button">
-          <svg
-            xmlns="http://www.w3.org/2000/svg"
-            class="h-5 w-5"
-            viewBox="0 0 24 24"
-            stroke-width="2"
-            stroke="currentColor"
-            fill="none"
-            stroke-linecap="round"
-            stroke-linejoin="round"
-          >
-            <path stroke="none" d="M0 0h24v24H0z" fill="none"></path>
-            <path
-              d="M8 8m0 2a2 2 0 0 1 2 -2h8a2 2 0 0 1 2 2v8a2 2 0 0 1 -2 2h-8a2 2 0 0 1 -2 -2z"
-            ></path>
-            <path
-              d="M16 8v-2a2 2 0 0 0 -2 -2h-8a2 2 0 0 0 -2 2v8a2 2 0 0 0 2 2h2"
-            ></path>
-          </svg>
-        </button>
-        <button class="hover:text-blue-600" type="button">
-          <svg
-            xmlns="http://www.w3.org/2000/svg"
-            class="h-5 w-5"
-            viewBox="0 0 24 24"
-            stroke-width="2"
-            stroke="currentColor"
-            fill="none"
-            stroke-linecap="round"
-            stroke-linejoin="round"
-          >
-            <path stroke="none" d="M0 0h24v24H0z" fill="none"></path>
-            <path
-              d="M7 13v-8a1 1 0 0 0 -1 -1h-2a1 1 0 0 0 -1 1v7a1 1 0 0 0 1 1h3a4 4 0 0 1 4 4v1a2 2 0 0 0 4 0v-5h3a2 2 0 0 0 2 -2l-1 -5a2 3 0 0 0 -2 -2h-7a3 3 0 0 0 -3 3"
-            ></path>
-          </svg>
-        </button>
-        <button class="hover:text-blue-600">
-          <svg
-            xmlns="http://www.w3.org/2000/svg"
-            class="h-5 w-5"
-            viewBox="0 0 24 24"
-            stroke-width="2"
-            stroke="currentColor"
-            fill="none"
-            stroke-linecap="round"
-            stroke-linejoin="round"
-          >
-            <path stroke="none" d="M0 0h24v24H0z" fill="none"></path>
-            <path
-              d="M7 11v8a1 1 0 0 1 -1 1h-2a1 1 0 0 1 -1 -1v-7a1 1 0 0 1 1 -1h3a4 4 0 0 0 4 -4v-1a2 2 0 0 1 4 0v5h3a2 2 0 0 1 2 2l-1 5a2 3 0 0 1 -2 2h-7a3 3 0 0 1 -3 -3"
-            ></path>
-          </svg>
-        </button>
-      </div>
-    </div>
-  </div>
-  <!-- Prompt message input -->
-  <form class="mt-2">
-    <label for="chat-input" class="sr-only">Enter your prompt</label>
-    <div class="relative">
-      <button
-        type="button"
-        class="absolute inset-y-0 left-0 flex items-center pl-3 text-slate-500 hover:text-blue-600 dark:text-slate-400 dark:hover:text-blue-600"
+    <!-- Assistant message -->
+    <div class="flex items-start gap-x-2 pr-6 sm:gap-x-3">
+      <span
+        class="mt-2 flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-blue-600 text-white sm:mt-2.5"
+        aria-hidden="true"
       >
         <svg
-          aria-hidden="true"
-          class="h-5 w-5"
-          viewBox="0 0 24 24"
           xmlns="http://www.w3.org/2000/svg"
-          stroke-width="2"
+          class="h-4 w-4"
+          aria-hidden="true"
+          viewBox="0 0 24 24"
+          stroke-width="1.75"
           stroke="currentColor"
           fill="none"
           stroke-linecap="round"
           stroke-linejoin="round"
         >
-          <path stroke="none" d="M0 0h24v24H0z" fill="none"></path>
+          <path
+            d="M16 18a2 2 0 0 1 2 2a2 2 0 0 1 2 -2a2 2 0 0 1 -2 -2a2 2 0 0 1 -2 2zm0 -12a2 2 0 0 1 2 2a2 2 0 0 1 2 -2a2 2 0 0 1 -2 -2a2 2 0 0 1 -2 2zm-7 12a6 6 0 0 1 6 -6a6 6 0 0 1 -6 -6a6 6 0 0 1 -6 6a6 6 0 0 1 6 6z"
+          />
+        </svg>
+      </span>
+      <div class="max-w-lg lg:max-w-2xl">
+        <div
+          class="space-y-4 rounded-2xl border border-slate-200 bg-white px-4 py-3 dark:border-slate-800 dark:bg-slate-900"
+        >
+          <p>
+            Certainly! Quantum computing is a new type of computing that relies
+            on the principles of quantum physics. Traditional computers, like
+            the one you might be using right now, use bits to store and process
+            information. These bits can represent either a 0 or a 1. In
+            contrast, quantum computers use quantum bits, or qubits.
+          </p>
+          <p>
+            Unlike bits, qubits can represent not only a 0 or a 1 but also a
+            superposition of both states simultaneously. This means that a qubit
+            can be in multiple states at once, which allows quantum computers to
+            perform certain calculations much faster and more efficiently.
+          </p>
+        </div>
+        <div class="mt-1.5 flex gap-x-1 pl-2.5">
+          <button
+            type="button"
+            class="inline-flex h-8 w-8 items-center justify-center rounded-lg text-slate-600 transition-colors hover:bg-slate-100 hover:text-slate-900 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600 active:bg-slate-200 disabled:cursor-not-allowed disabled:opacity-50 motion-reduce:transition-none dark:text-slate-400 dark:hover:bg-slate-800 dark:hover:text-slate-100 dark:focus-visible:outline-blue-500 dark:active:bg-slate-700"
+          >
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              class="h-5 w-5"
+              aria-hidden="true"
+              viewBox="0 0 24 24"
+              stroke-width="1.75"
+              stroke="currentColor"
+              fill="none"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <path
+                d="M7 11v8a1 1 0 0 1 -1 1h-2a1 1 0 0 1 -1 -1v-7a1 1 0 0 1 1 -1h3a4 4 0 0 0 4 -4v-1a2 2 0 0 1 4 0v5h3a2 2 0 0 1 2 2l-1 5a2 3 0 0 1 -2 2h-7a3 3 0 0 1 -3 -3"
+              />
+            </svg>
+            <span class="sr-only">Like</span>
+          </button>
+          <button
+            type="button"
+            class="inline-flex h-8 w-8 items-center justify-center rounded-lg text-slate-600 transition-colors hover:bg-slate-100 hover:text-slate-900 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600 active:bg-slate-200 disabled:cursor-not-allowed disabled:opacity-50 motion-reduce:transition-none dark:text-slate-400 dark:hover:bg-slate-800 dark:hover:text-slate-100 dark:focus-visible:outline-blue-500 dark:active:bg-slate-700"
+          >
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              class="h-5 w-5"
+              aria-hidden="true"
+              viewBox="0 0 24 24"
+              stroke-width="1.75"
+              stroke="currentColor"
+              fill="none"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <path
+                d="M7 13v-8a1 1 0 0 0 -1 -1h-2a1 1 0 0 0 -1 1v7a1 1 0 0 0 1 1h3a4 4 0 0 1 4 4v1a2 2 0 0 0 4 0v-5h3a2 2 0 0 0 2 -2l-1 -5a2 3 0 0 0 -2 -2h-7a3 3 0 0 0 -3 3"
+              />
+            </svg>
+            <span class="sr-only">Dislike</span>
+          </button>
+          <button
+            type="button"
+            class="inline-flex h-8 w-8 items-center justify-center rounded-lg text-slate-600 transition-colors hover:bg-slate-100 hover:text-slate-900 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600 active:bg-slate-200 disabled:cursor-not-allowed disabled:opacity-50 motion-reduce:transition-none dark:text-slate-400 dark:hover:bg-slate-800 dark:hover:text-slate-100 dark:focus-visible:outline-blue-500 dark:active:bg-slate-700"
+          >
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              class="h-5 w-5"
+              aria-hidden="true"
+              viewBox="0 0 24 24"
+              stroke-width="1.75"
+              stroke="currentColor"
+              fill="none"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <path
+                d="M8 8m0 2a2 2 0 0 1 2 -2h8a2 2 0 0 1 2 2v8a2 2 0 0 1 -2 2h-8a2 2 0 0 1 -2 -2z"
+              />
+              <path
+                d="M16 8v-2a2 2 0 0 0 -2 -2h-8a2 2 0 0 0 -2 2v8a2 2 0 0 0 2 2h2"
+              />
+            </svg>
+            <span class="sr-only">Copy</span>
+          </button>
+        </div>
+      </div>
+    </div>
+    <!-- User message -->
+    <div class="flex items-start justify-end gap-x-2 pl-6 sm:gap-x-3">
+      <p
+        class="max-w-lg rounded-2xl bg-slate-100 px-4 py-3 lg:max-w-2xl dark:bg-slate-800"
+      >
+        What are three great applications of quantum computing?
+      </p>
+      <span
+        class="mt-2 flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-slate-200 text-xs font-medium text-slate-700 sm:mt-2.5 dark:bg-slate-700 dark:text-slate-200"
+        aria-hidden="true"
+        >JD</span
+      >
+    </div>
+    <!-- Assistant message -->
+    <div class="flex items-start gap-x-2 pr-6 sm:gap-x-3">
+      <span
+        class="mt-2 flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-blue-600 text-white sm:mt-2.5"
+        aria-hidden="true"
+      >
+        <svg
+          xmlns="http://www.w3.org/2000/svg"
+          class="h-4 w-4"
+          aria-hidden="true"
+          viewBox="0 0 24 24"
+          stroke-width="1.75"
+          stroke="currentColor"
+          fill="none"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        >
+          <path
+            d="M16 18a2 2 0 0 1 2 2a2 2 0 0 1 2 -2a2 2 0 0 1 -2 -2a2 2 0 0 1 -2 2zm0 -12a2 2 0 0 1 2 2a2 2 0 0 1 2 -2a2 2 0 0 1 -2 -2a2 2 0 0 1 -2 2zm-7 12a6 6 0 0 1 6 -6a6 6 0 0 1 -6 -6a6 6 0 0 1 -6 6a6 6 0 0 1 6 6z"
+          />
+        </svg>
+      </span>
+      <div class="max-w-lg lg:max-w-2xl">
+        <div
+          class="space-y-4 rounded-2xl border border-slate-200 bg-white px-4 py-3 dark:border-slate-800 dark:bg-slate-900"
+        >
+          <p>
+            Three great applications of quantum computing are: Optimization of
+            complex problems, Drug Discovery and Cryptography.
+          </p>
+        </div>
+        <div class="mt-1.5 flex gap-x-1 pl-2.5">
+          <button
+            type="button"
+            class="inline-flex h-8 w-8 items-center justify-center rounded-lg text-slate-600 transition-colors hover:bg-slate-100 hover:text-slate-900 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600 active:bg-slate-200 disabled:cursor-not-allowed disabled:opacity-50 motion-reduce:transition-none dark:text-slate-400 dark:hover:bg-slate-800 dark:hover:text-slate-100 dark:focus-visible:outline-blue-500 dark:active:bg-slate-700"
+          >
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              class="h-5 w-5"
+              aria-hidden="true"
+              viewBox="0 0 24 24"
+              stroke-width="1.75"
+              stroke="currentColor"
+              fill="none"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <path
+                d="M7 11v8a1 1 0 0 1 -1 1h-2a1 1 0 0 1 -1 -1v-7a1 1 0 0 1 1 -1h3a4 4 0 0 0 4 -4v-1a2 2 0 0 1 4 0v5h3a2 2 0 0 1 2 2l-1 5a2 3 0 0 1 -2 2h-7a3 3 0 0 1 -3 -3"
+              />
+            </svg>
+            <span class="sr-only">Like</span>
+          </button>
+          <button
+            type="button"
+            class="inline-flex h-8 w-8 items-center justify-center rounded-lg text-slate-600 transition-colors hover:bg-slate-100 hover:text-slate-900 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600 active:bg-slate-200 disabled:cursor-not-allowed disabled:opacity-50 motion-reduce:transition-none dark:text-slate-400 dark:hover:bg-slate-800 dark:hover:text-slate-100 dark:focus-visible:outline-blue-500 dark:active:bg-slate-700"
+          >
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              class="h-5 w-5"
+              aria-hidden="true"
+              viewBox="0 0 24 24"
+              stroke-width="1.75"
+              stroke="currentColor"
+              fill="none"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <path
+                d="M7 13v-8a1 1 0 0 0 -1 -1h-2a1 1 0 0 0 -1 1v7a1 1 0 0 0 1 1h3a4 4 0 0 1 4 4v1a2 2 0 0 0 4 0v-5h3a2 2 0 0 0 2 -2l-1 -5a2 3 0 0 0 -2 -2h-7a3 3 0 0 0 -3 3"
+              />
+            </svg>
+            <span class="sr-only">Dislike</span>
+          </button>
+          <button
+            type="button"
+            class="inline-flex h-8 w-8 items-center justify-center rounded-lg text-slate-600 transition-colors hover:bg-slate-100 hover:text-slate-900 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600 active:bg-slate-200 disabled:cursor-not-allowed disabled:opacity-50 motion-reduce:transition-none dark:text-slate-400 dark:hover:bg-slate-800 dark:hover:text-slate-100 dark:focus-visible:outline-blue-500 dark:active:bg-slate-700"
+          >
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              class="h-5 w-5"
+              aria-hidden="true"
+              viewBox="0 0 24 24"
+              stroke-width="1.75"
+              stroke="currentColor"
+              fill="none"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <path
+                d="M8 8m0 2a2 2 0 0 1 2 -2h8a2 2 0 0 1 2 2v8a2 2 0 0 1 -2 2h-8a2 2 0 0 1 -2 -2z"
+              />
+              <path
+                d="M16 8v-2a2 2 0 0 0 -2 -2h-8a2 2 0 0 0 -2 2v8a2 2 0 0 0 2 2h2"
+              />
+            </svg>
+            <span class="sr-only">Copy</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+  <!-- Prompt message input -->
+  <form class="mt-3">
+    <label for="chat-input" class="sr-only">Enter your prompt</label>
+    <div
+      class="flex items-center gap-x-2 rounded-2xl border border-slate-500 bg-white p-2 focus-within:ring-2 focus-within:ring-blue-600 dark:bg-slate-900 dark:focus-within:ring-blue-500"
+    >
+      <button
+        type="button"
+        class="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-lg text-slate-600 transition-colors hover:bg-slate-100 hover:text-slate-900 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600 active:bg-slate-200 disabled:cursor-not-allowed disabled:opacity-50 motion-reduce:transition-none dark:text-slate-400 dark:hover:bg-slate-800 dark:hover:text-slate-100 dark:focus-visible:outline-blue-500 dark:active:bg-slate-700"
+      >
+        <svg
+          xmlns="http://www.w3.org/2000/svg"
+          class="h-5 w-5"
+          aria-hidden="true"
+          viewBox="0 0 24 24"
+          stroke-width="1.75"
+          stroke="currentColor"
+          fill="none"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        >
           <path
             d="M9 2m0 3a3 3 0 0 1 3 -3h0a3 3 0 0 1 3 3v5a3 3 0 0 1 -3 3h0a3 3 0 0 1 -3 -3z"
-          ></path>
-          <path d="M5 10a7 7 0 0 0 14 0"></path>
-          <path d="M8 21l8 0"></path>
-          <path d="M12 17l0 4"></path>
+          />
+          <path d="M5 10a7 7 0 0 0 14 0" />
+          <path d="M8 21l8 0" />
+          <path d="M12 17l0 4" />
         </svg>
         <span class="sr-only">Use voice input</span>
       </button>
       <textarea
         id="chat-input"
-        class="block w-full resize-none rounded-xl border-none bg-slate-200 p-4 pl-10 pr-20 text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-600 dark:bg-slate-900 dark:text-slate-200 dark:placeholder-slate-400 dark:focus:ring-blue-600 sm:text-base"
-        placeholder="Enter your prompt"
         rows="1"
+        class="block h-9 min-w-0 flex-1 resize-none border-0 bg-transparent px-1 py-1.5 text-base text-slate-900 placeholder:text-slate-500 focus:outline-none dark:text-slate-100 dark:placeholder:text-slate-400"
+        placeholder="Enter your prompt"
         required
       ></textarea>
       <button
         type="submit"
-        class="absolute bottom-2 right-2.5 rounded-lg bg-blue-700 px-4 py-2 text-sm font-medium text-slate-200 hover:bg-blue-800 focus:outline-none focus:ring-4 focus:ring-blue-300 dark:bg-blue-600 dark:hover:bg-blue-700 dark:focus:ring-blue-800 sm:text-base"
+        class="inline-flex h-9 shrink-0 items-center justify-center gap-x-2 rounded-lg bg-blue-600 px-3.5 text-sm font-medium text-white transition-colors hover:bg-blue-700 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600 active:bg-blue-800 disabled:cursor-not-allowed disabled:opacity-50 motion-reduce:transition-none dark:focus-visible:outline-blue-500"
       >
-        Send <span class="sr-only">Send message</span>
+        Send<span class="sr-only"> message</span>
       </button>
     </div>
   </form>

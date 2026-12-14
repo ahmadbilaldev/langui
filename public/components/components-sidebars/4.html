@@ -2,140 +2,179 @@
   <!-- Sidebar -->
   <aside class="flex">
     <div
-      class="relative h-screen w-60 overflow-y-auto border-l border-slate-300 bg-slate-50 py-8 dark:border-slate-700 dark:bg-slate-900 sm:w-64"
+      class="flex h-screen w-60 flex-col border-l border-slate-200 bg-white sm:w-64 dark:border-slate-800 dark:bg-slate-900"
     >
-      <div
-        class="mb-4 flex items-center gap-x-2 px-2 text-slate-800 dark:text-slate-200"
-      >
-        <button class="inline-flex rounded-lg p-1 hover:bg-slate-700">
+      <div class="flex h-16 shrink-0 items-center gap-x-1 px-2">
+        <button
+          type="button"
+          class="inline-flex h-9 w-9 items-center justify-center rounded-lg text-slate-600 transition-colors hover:bg-slate-100 hover:text-slate-900 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600 active:bg-slate-200 disabled:cursor-not-allowed disabled:opacity-50 motion-reduce:transition-none dark:text-slate-400 dark:hover:bg-slate-800 dark:hover:text-slate-100 dark:focus-visible:outline-blue-500 dark:active:bg-slate-700"
+        >
           <svg
             xmlns="http://www.w3.org/2000/svg"
-            class="h-6 w-6"
-            stroke-width="2"
+            class="h-5 w-5"
+            aria-hidden="true"
+            viewBox="0 0 24 24"
+            stroke-width="1.75"
             stroke="currentColor"
             fill="none"
             stroke-linecap="round"
             stroke-linejoin="round"
           >
-            <path stroke="none" d="M0 0h24v24H0z" fill="none"></path>
             <path
               d="M4 4m0 2a2 2 0 0 1 2 -2h12a2 2 0 0 1 2 2v12a2 2 0 0 1 -2 2h-12a2 2 0 0 1 -2 -2z"
-            ></path>
-            <path d="M9 4v16"></path>
-            <path d="M14 10l2 2l-2 2"></path>
+            />
+            <path d="M9 4v16" />
+            <path d="M14 10l2 2l-2 2" />
           </svg>
           <span class="sr-only">Close settings sidebar</span>
         </button>
-        <h2 class="text-lg font-medium">Settings</h2>
+        <h2 class="text-base font-semibold text-slate-900 dark:text-slate-100">
+          Settings
+        </h2>
       </div>
-
-      <!-- Select -->
-      <div class="px-2 py-4 text-slate-800 dark:text-slate-200">
-        <label for="select-mode" class="px-2 text-sm font-medium">Mode</label>
-        <select
-          name="select-mode"
-          id="select-mode"
-          class="mt-2 w-full cursor-pointer rounded-lg border-r-4 border-transparent bg-slate-200 py-3 pl-1 text-sm focus:outline-none focus:ring-2 focus:ring-blue-600 dark:bg-slate-800"
-        >
-          <option value="">Select a mode</option>
-          <option value="Complete">Complete</option>
-          <option value="Chat">Chat</option>
-          <option value="Insert">Insert</option>
-          <option value="Edit">Edit</option>
-        </select>
-      </div>
-      <!-- Toggle -->
-      <div class="px-2 py-4">
-        <label class="relative flex cursor-pointer items-center">
-          <input type="checkbox" value="" class="peer sr-only" />
+      <div class="flex-1 overflow-y-auto px-4 pb-4 pt-1">
+        <!-- Select -->
+        <div>
+          <label
+            for="select-mode"
+            class="mb-1.5 block text-sm font-medium text-slate-900 dark:text-slate-100"
+            >Mode</label
+          >
+          <!-- The wrapper carries the field edge so the native arrow sits inside it -->
           <div
-            class="peer h-6 w-11 rounded-full bg-slate-200 after:absolute after:left-[2px] after:top-[2px] after:h-5 after:w-5 after:rounded-full after:border after:border-slate-300 after:bg-white after:transition-all after:content-[''] peer-checked:bg-blue-600 peer-checked:after:translate-x-full peer-checked:after:border-white peer-focus:outline-none peer-focus:ring-2 peer-focus:ring-blue-300 dark:border-slate-600 dark:bg-slate-700 dark:peer-focus:ring-blue-800"
-          ></div>
+            class="flex h-10 items-center rounded-lg border border-slate-500 bg-white px-2 focus-within:ring-2 focus-within:ring-blue-600 dark:bg-slate-900 dark:focus-within:ring-blue-500"
+          >
+            <select
+              name="select-mode"
+              id="select-mode"
+              class="h-full w-full bg-white text-sm text-slate-900 focus:outline-none disabled:cursor-not-allowed disabled:opacity-50 dark:bg-slate-900 dark:text-slate-100"
+            >
+              <option value="">Select a mode</option>
+              <option value="Complete">Complete</option>
+              <option value="Chat">Chat</option>
+              <option value="Insert">Insert</option>
+              <option value="Edit">Edit</option>
+            </select>
+          </div>
+        </div>
+        <!-- Toggle -->
+        <label
+          for="settings-toggle"
+          class="relative mt-5 flex cursor-pointer items-center gap-x-3"
+        >
+          <input type="checkbox" id="settings-toggle" class="peer sr-only" />
           <span
-            class="ml-3 text-sm font-medium text-slate-800 dark:text-slate-200"
+            class="relative h-6 w-11 shrink-0 rounded-full bg-slate-500 transition-colors after:absolute after:left-0.5 after:top-0.5 after:h-5 after:w-5 after:rounded-full after:bg-white after:transition-transform peer-checked:bg-blue-600 peer-checked:after:translate-x-5 peer-focus-visible:outline peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-blue-600 motion-reduce:transition-none motion-reduce:after:transition-none dark:peer-focus-visible:outline-blue-500"
+            aria-hidden="true"
+          ></span>
+          <span class="text-sm font-medium text-slate-900 dark:text-slate-100"
             >Toggle</span
           >
         </label>
+        <!-- More Settings -->
+        <div
+          class="-mx-4 mt-5 border-t border-slate-200 px-4 pt-5 dark:border-slate-800"
+        >
+          <h3 class="text-xs font-medium text-slate-500 dark:text-slate-400">
+            Advanced
+          </h3>
+          <div class="mt-3 space-y-4">
+            <div>
+              <label
+                for="api-key"
+                class="mb-1.5 block text-sm font-medium text-slate-900 dark:text-slate-100"
+                >API key</label
+              >
+              <input
+                type="password"
+                id="api-key"
+                class="h-10 w-full rounded-lg border border-slate-500 bg-white px-3 text-sm text-slate-900 placeholder:text-slate-500 focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 disabled:cursor-not-allowed disabled:opacity-50 dark:bg-slate-900 dark:text-slate-100 dark:placeholder:text-slate-400 dark:focus-visible:ring-blue-500"
+                placeholder="4sNhFQ******ffyt"
+              />
+            </div>
+            <div>
+              <label
+                for="base-url"
+                class="mb-1.5 block text-sm font-medium text-slate-900 dark:text-slate-100"
+                >Base URL</label
+              >
+              <input
+                type="url"
+                id="base-url"
+                class="h-10 w-full rounded-lg border border-slate-500 bg-white px-3 text-sm text-slate-900 placeholder:text-slate-500 focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 disabled:cursor-not-allowed disabled:opacity-50 dark:bg-slate-900 dark:text-slate-100 dark:placeholder:text-slate-400 dark:focus-visible:ring-blue-500"
+                placeholder="api.example.com"
+              />
+            </div>
+            <div>
+              <label
+                for="select-model"
+                class="mb-1.5 block text-sm font-medium text-slate-900 dark:text-slate-100"
+                >Model</label
+              >
+              <!-- The wrapper carries the field edge so the native arrow sits inside it -->
+              <div
+                class="flex h-10 items-center rounded-lg border border-slate-500 bg-white px-2 focus-within:ring-2 focus-within:ring-blue-600 dark:bg-slate-900 dark:focus-within:ring-blue-500"
+              >
+                <select
+                  name="select-model"
+                  id="select-model"
+                  class="h-full w-full bg-white text-sm text-slate-900 focus:outline-none disabled:cursor-not-allowed disabled:opacity-50 dark:bg-slate-900 dark:text-slate-100"
+                >
+                  <option value="fast">fast</option>
+                  <option value="large">large</option>
+                  <option value="large-preview">large-preview</option>
+                  <option value="large-1m">large-1m</option>
+                  <option value="large-1m-preview">large-1m-preview</option>
+                  <option value="fast-preview">fast-preview</option>
+                </select>
+              </div>
+            </div>
+            <div>
+              <label
+                for="max-tokens"
+                class="mb-1.5 block text-sm font-medium text-slate-900 dark:text-slate-100"
+                >Max tokens</label
+              >
+              <input
+                type="number"
+                id="max-tokens"
+                class="h-10 w-full rounded-lg border border-slate-500 bg-white px-3 text-sm text-slate-900 placeholder:text-slate-500 focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 disabled:cursor-not-allowed disabled:opacity-50 dark:bg-slate-900 dark:text-slate-100 dark:placeholder:text-slate-400 dark:focus-visible:ring-blue-500"
+                placeholder="2048"
+              />
+            </div>
+            <div>
+              <label
+                for="temperature"
+                class="mb-1.5 block text-sm font-medium text-slate-900 dark:text-slate-100"
+                >Temperature</label
+              >
+              <input
+                type="number"
+                id="temperature"
+                class="h-10 w-full rounded-lg border border-slate-500 bg-white px-3 text-sm text-slate-900 placeholder:text-slate-500 focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 disabled:cursor-not-allowed disabled:opacity-50 dark:bg-slate-900 dark:text-slate-100 dark:placeholder:text-slate-400 dark:focus-visible:ring-blue-500"
+                placeholder="0.7"
+              />
+            </div>
+            <div>
+              <label
+                for="top-p"
+                class="mb-1.5 block text-sm font-medium text-slate-900 dark:text-slate-100"
+                >Top P</label
+              >
+              <input
+                type="number"
+                id="top-p"
+                class="h-10 w-full rounded-lg border border-slate-500 bg-white px-3 text-sm text-slate-900 placeholder:text-slate-500 focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 disabled:cursor-not-allowed disabled:opacity-50 dark:bg-slate-900 dark:text-slate-100 dark:placeholder:text-slate-400 dark:focus-visible:ring-blue-500"
+                placeholder="1"
+              />
+            </div>
+          </div>
+        </div>
       </div>
-      <!-- More Settings -->
-      <div
-        class="my-4 border-t border-slate-300 px-2 py-4 text-slate-800 dark:border-slate-700 dark:text-slate-200"
-      >
-        <label class="px-2 text-xs uppercase text-slate-500 dark:text-slate-400"
-          >Advanced</label
-        >
-
-        <label for="api-key" class="mb-2 mt-4 block px-2 text-sm font-medium"
-          >API Key</label
-        >
-        <input
-          type="password"
-          id="api-key"
-          class="block w-full rounded-lg bg-slate-200 p-2.5 text-xs focus:outline-none focus:ring-2 focus:ring-blue-600 dark:bg-slate-800 dark:placeholder-slate-400 dark:focus:ring-blue-600"
-          placeholder="4sNhFQ******ffyt"
-        />
-
-        <label for="base-url" class="mb-2 mt-4 block px-2 text-sm font-medium"
-          >Base URL</label
-        >
-        <input
-          type="url"
-          id="base-url"
-          class="block w-full rounded-lg bg-slate-200 p-2.5 text-xs focus:outline-none focus:ring-2 focus:ring-blue-600 dark:bg-slate-800 dark:placeholder-slate-400 dark:focus:ring-blue-600"
-          placeholder="https://api.openai.com"
-        />
-
-        <label
-          for="select-model"
-          class="mb-2 mt-4 block px-2 text-sm font-medium"
-          >Model</label
-        >
-        <select
-          name="select-model"
-          id="select-model"
-          class="block w-full cursor-pointer rounded-lg border-r-4 border-transparent bg-slate-200 py-3 pl-1 text-xs focus:outline-none focus:ring-2 focus:ring-blue-600 dark:bg-slate-800 dark:placeholder-slate-400 dark:focus:ring-blue-600"
-        >
-          <option value="fast">fast</option>
-          <option value="large">large</option>
-          <option value="large-preview">large-preview</option>
-          <option value="large-1m">large-1m</option>
-          <option value="large-1m-preview">large-1m-preview</option>
-          <option value="fast-preview">fast-preview</option>
-        </select>
-
-        <label for="max-tokens" class="mb-2 mt-4 block px-2 text-sm font-medium"
-          >Max tokens</label
-        >
-        <input
-          type="number"
-          id="max-tokens"
-          class="block w-full rounded-lg bg-slate-200 p-2.5 text-xs focus:outline-none focus:ring-2 focus:ring-blue-600 dark:bg-slate-800 dark:placeholder-slate-400 dark:focus:ring-blue-600"
-          placeholder="2048"
-        />
-
-        <label for="max-tokens" class="mb-2 mt-4 block px-2 text-sm font-medium"
-          >Temperature</label
-        >
-        <input
-          type="number"
-          id="max-tokens"
-          class="block w-full rounded-lg bg-slate-200 p-2.5 text-xs focus:outline-none focus:ring-2 focus:ring-blue-600 dark:bg-slate-800 dark:placeholder-slate-400 dark:focus:ring-blue-600"
-          placeholder="0.7"
-        />
-
-        <label for="top-p" class="mb-2 mt-4 block px-2 text-sm font-medium"
-          >Top P</label
-        >
-        <input
-          type="number"
-          id="top-p"
-          class="block w-full rounded-lg bg-slate-200 p-2.5 text-xs focus:outline-none focus:ring-2 focus:ring-blue-600 dark:bg-slate-800 dark:placeholder-slate-400 dark:focus:ring-blue-600"
-          placeholder="1"
-        />
-
+      <div class="border-t border-slate-200 p-4 dark:border-slate-800">
         <button
           type="button"
-          class="mt-4 block w-full rounded-lg bg-slate-200 p-2.5 text-xs font-semibold hover:bg-blue-600 hover:text-slate-200 focus:outline-none focus:ring-2 focus:ring-blue-600 dark:bg-slate-800 dark:hover:bg-blue-600"
+          class="inline-flex h-10 w-full items-center justify-center gap-x-2 rounded-lg bg-blue-600 text-sm font-medium text-white transition-colors hover:bg-blue-700 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600 active:bg-blue-800 disabled:cursor-not-allowed disabled:opacity-50 motion-reduce:transition-none dark:focus-visible:outline-blue-500"
         >
           Save changes
         </button>

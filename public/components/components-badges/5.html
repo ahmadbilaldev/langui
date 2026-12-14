@@ -1,21 +1,25 @@
 <span
-  class="inline-flex items-center gap-x-1 rounded-full bg-blue-600/20 px-2.5 py-1 text-sm font-semibold leading-5 text-blue-600"
+  class="inline-flex h-8 items-center gap-x-1.5 rounded-full bg-blue-500/10 pl-3 text-sm font-medium text-blue-700 dark:text-blue-400"
 >
   Summarize
-  <button class="hover:text-blue-800">
+  <button
+    type="button"
+    class="inline-flex h-8 w-8 items-center justify-center rounded-full transition-colors hover:bg-blue-600/10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600 active:bg-blue-600/20 disabled:cursor-not-allowed disabled:opacity-50 motion-reduce:transition-none dark:hover:bg-blue-400/10 dark:focus-visible:outline-blue-500 dark:active:bg-blue-400/20"
+  >
+    <span class="sr-only">Remove</span>
     <svg
       xmlns="http://www.w3.org/2000/svg"
       class="h-4 w-4"
+      aria-hidden="true"
       viewBox="0 0 24 24"
-      stroke-width="2"
+      stroke-width="1.75"
       stroke="currentColor"
       fill="none"
       stroke-linecap="round"
       stroke-linejoin="round"
     >
-      <path stroke="none" d="M0 0h24v24H0z" fill="none"></path>
-      <path d="M18 6l-12 12"></path>
-      <path d="M6 6l12 12"></path>
+      <path d="M18 6l-12 12" />
+      <path d="M6 6l12 12" />
     </svg>
   </button>
 </span>
