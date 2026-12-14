@@ -1,5 +1,5 @@
 <div align="center">
-  <a href="https://www.LangUI.dev">
+  <a href="https://www.langui.dev">
     <img src="./public/logo.png" alt="LangUI Logo">
   </a>
 </div>
@@ -13,19 +13,10 @@
   <a aria-label="License" href="https://github.com/ahmadbilaldev/langui/blob/main/LICENSE">
     <img src="https://img.shields.io/badge/license-MIT-blue.svg?style=for-the-badge&color=%23000000" alt="License">
   </a>
-  <a aria-label="Command Code" href="https://commandcode.ai">
-    <img src="https://img.shields.io/badge/BUILT%20AT-Command%20Code-000000.svg?style=for-the-badge" alt="Command Code">
-  </a>
 </p>
 <hr/>
 
-[LangUI](https://www.langui.dev) is a set of beautifully designed components that you can copy and paste to build the UI for your AI app. Free. Customizable. Open Source.
-
-[LangUI](https://www.LangUI.dev) is powered by Tailwind CSS with free components tailored for your AI projects. It offers a collection of beautiful, ready-to-use components to enhance the user interface of your AI applications, allowing you to focus on building the next best project while leaving the UI to LangUI.
-
-> ⭐️ LangUI is Open Source and its 50+ components are completely free. Please star it to show your support!
-
-![LangUI](./screenshots/1.png)
+[LangUI](https://www.langui.dev) is a set of 71 beautifully designed Tailwind CSS components that you can copy and paste to build the UI for your AI app. It covers chat and prompt UIs for the web, and [terminal components](https://www.langui.dev/terminal) for agents and CLIs. Free. Customizable. Open Source.
 
 ## Documentation
 
@@ -40,8 +31,6 @@ For documentation and components, visit [LangUI.dev](https://www.langui.dev/).
 - Copy the desired component's code in HTML or JSX from the LangUI documentation.
 
 - Paste the code into your project's HTML or React/Vue/Angular components. Done.
-
-- **⌘ Build**: Pair the components with a coding agent like [Command Code](https://commandcode.ai) to wire them into your app.
 
 ## Run locally
 
@@ -65,45 +54,43 @@ Then open http://localhost:3000.
 
 ## Features
 
-- **Copy & Paste Integration**: Zero installations or dependencies! Simply choose your desired component, copy, and paste it into your project.
+- **Copy & Paste**: Zero dependencies. Zero installations. Pick a component, copy it and paste it into your project.
 
-- **Open Source & Free**: LangUI is MIT licensed, making it suitable for both personal and commercial projects. Feel free to contribute and support us by starring LangUI on GitHub.
+- **Open Source**: MIT licensed. Use LangUI components in both personal and commercial projects for free.
 
-- **Dark & Light Modes**: All LangUI components support light & dark modes and are carefully designed to look the best across both modes.
+- **Dark & Light Modes**: All components support light and dark modes, designed to look their best in both.
 
-- **Fully Responsive**: LangUI components are responsive, ensuring they look fantastic on any screen size or device.
+- **Fully Responsive**: Components are responsively designed to look great on any screen size.
 
-- **Easy Customization**: LangUI uses a two-color-only palette. The two color palette - slate and blue - allows for effortless customization into your brand's colors.
+- **Easy To Customize**: A two color palette, slate and blue, is simple to swap for your brand colors.
+
+- **Terminal Components**: ASCII inspired components for agents and CLIs: prompts, messages, tool calls, diffs, status lines and windows.
 
 ## Screenshots
 
 ![Components](./screenshots/2.png)
 
-![Preview Component](./screenshots/3.png)
+![Terminal components with the preview tools](./screenshots/3.png)
 
 ## Request a component
 
-Have an idea for a new component? We'd love to hear from you! Simply head over to our [GitHub repository](https://github.com/ahmadbilaldev/langui) and submit your component request. Let's collaborate and cook up something spicy together!
+Have an idea for a new component? Open an [issue](https://github.com/ahmadbilaldev/langui/issues) with your request.
 
 ## Contributing
 
-Contributions to LangUI are highly welcome! Whether it's bug fixes, new components, or improvements, we appreciate your support in making this library better for the AI community. Please read our [contribution guidelines](CONTRIBUTING.md) to get started.
+Contributions are welcome: bug fixes, new components or improvements. Please read the [contribution guidelines](CONTRIBUTING.md) to get started.
 
 ## License
 
 LangUI is licensed under the [MIT License](LICENSE).
 
-## Uses
-
-- [Shades of Purple Theme](https://shadesofpurple.pro/) by [Ahmad Awais](https://ahmadawais.com/) for syntax highlighting
-
-- [Tabler Icons](https://tabler-icons.io/)
+Syntax highlighting uses the [Shades of Purple Theme](https://shadesofpurple.pro/) by [Ahmad Awais](https://ahmadawais.com/). Icons are [Tabler Icons](https://tabler-icons.io/).
 
 ## Authored By
 
-Originally authored by [Ahmad Bilal](https://github.com/ahmadbilaldev) – Founding Engineer at [Command Code](https://commandcode.ai).
+Originally authored by [Ahmad Bilal](https://github.com/ahmadbilaldev).
 
-For questions, integrations, and other discussions, feel free to reach out. 
+For questions, integrations, and other discussions, feel free to reach out.
 
 <a href="https://github.com/ahmadbilaldev" target="_blank">
 <img src=https://img.shields.io/badge/github-%2324292e.svg?&style=for-the-badge&logo=github&logoColor=white alt=github style="margin-bottom: 5px;" />
@@ -114,10 +101,4 @@ For questions, integrations, and other discussions, feel free to reach out.
 
 ---
 
-Enjoy using LangUI to build stunning UIs for your AI projects.
-
-🌟 If you find it helpful, don't forget to give it a star on GitHub! Stars are like little virtual hugs that keep us going! We appreciate every single one we receive.
-
-For any queries or issues, feel free to open an [issue](https://github.com/ahmadbilaldev/langui/issues) on the repository.
-
-Happy coding! 😊
+If LangUI helps you, a star on GitHub is appreciated. For questions or bugs, open an [issue](https://github.com/ahmadbilaldev/langui/issues).

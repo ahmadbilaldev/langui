@@ -7,7 +7,9 @@ async function getComponents() {
   const componentsPath = join(process.cwd(), '/src/data/components')
   const categoriesPath = join(process.cwd(), '/src/data/categories')
 
-  const categorySlugs = ['components']
+  const categorySlugs = (await fs.readdir(categoriesPath)).map((slug) =>
+    slug.replace('.mdx', '')
+  )
   const componentSlugs = await fs.readdir(componentsPath)
 
   const componentsByCategory = await Promise.all(
@@ -19,7 +21,9 @@ async function getComponents() {
 
       const componentItems = await Promise.all(
         componentSlugs
-          .filter((componentSlug) => componentSlug.includes(categorySlug))
+          .filter((componentSlug) =>
+            componentSlug.startsWith(`${categorySlug}-`)
+          )
           .map(async (componentSlug) => {
             const componentPath = join(componentsPath, componentSlug)
             const componentItem = await fs.readFile(componentPath, 'utf-8')

@@ -1,0 +1,38 @@
+<!-- Slash command menu -->
+<div class="w-full font-mono text-sm leading-6 text-slate-800 dark:text-slate-200">
+  <div class="border border-slate-300 bg-slate-50 dark:border-slate-700 dark:bg-slate-950">
+    <div class="flex items-center gap-2 px-4 py-2">
+      <span class="select-none font-bold text-blue-600" aria-hidden="true">❯</span>
+      <label for="terminal-command" class="sr-only">Command</label>
+      <input
+        id="terminal-command"
+        type="text"
+        value="/co"
+        class="w-full border-0 bg-transparent p-0 font-mono text-sm caret-blue-600 focus:outline-none focus:ring-0"
+      />
+    </div>
+    <ul
+      role="listbox"
+      aria-label="Commands"
+      class="border-t border-dashed border-slate-300 py-1 dark:border-slate-700"
+    >
+      <li role="option" aria-selected="true" class="flex gap-4 bg-blue-600 px-4 text-white">
+        <span class="w-24 shrink-0">/compact</span>
+        <span class="truncate text-blue-100">Summarize the conversation to free up context</span>
+      </li>
+      <li role="option" aria-selected="false" class="flex gap-4 px-4">
+        <span class="w-24 shrink-0">/config</span>
+        <span class="truncate text-slate-500 dark:text-slate-400">Open settings</span>
+      </li>
+      <li role="option" aria-selected="false" class="flex gap-4 px-4">
+        <span class="w-24 shrink-0">/context</span>
+        <span class="truncate text-slate-500 dark:text-slate-400">Show what is using the context window</span>
+      </li>
+      <li role="option" aria-selected="false" class="flex gap-4 px-4">
+        <span class="w-24 shrink-0">/cost</span>
+        <span class="truncate text-slate-500 dark:text-slate-400">Show token usage for this session</span>
+      </li>
+    </ul>
+  </div>
+  <div class="mt-2 text-xs text-slate-500 dark:text-slate-400">↑↓ navigate · tab complete · ⏎ run · esc close</div>
+</div>

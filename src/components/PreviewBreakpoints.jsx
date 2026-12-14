@@ -1,5 +1,3 @@
-import ButtonStyle from '@component/ButtonStyle'
-
 export default function PreviewBreakpoint({
   handleSetPreviewWidth,
   previewWidth,
@@ -7,7 +5,7 @@ export default function PreviewBreakpoint({
   const iconMobile = (
     <svg
       xmlns="http://www.w3.org/2000/svg"
-      className="h-4 w-4"
+      aria-hidden="true"
       viewBox="0 0 24 24"
       strokeWidth="2"
       stroke="currentColor"
@@ -25,7 +23,7 @@ export default function PreviewBreakpoint({
   const iconTablet = (
     <svg
       xmlns="http://www.w3.org/2000/svg"
-      className="h-4 w-4"
+      aria-hidden="true"
       viewBox="0 0 24 24"
       strokeWidth="2"
       stroke="currentColor"
@@ -41,7 +39,7 @@ export default function PreviewBreakpoint({
   const iconLaptop = (
     <svg
       xmlns="http://www.w3.org/2000/svg"
-      className="h-4 w-4"
+      aria-hidden="true"
       viewBox="0 0 24 24"
       strokeWidth="2"
       stroke="currentColor"
@@ -58,7 +56,7 @@ export default function PreviewBreakpoint({
   const iconDesktop = (
     <svg
       xmlns="http://www.w3.org/2000/svg"
-      className="h-4 w-4"
+      aria-hidden="true"
       viewBox="0 0 24 24"
       strokeWidth="2"
       stroke="currentColor"
@@ -98,33 +96,24 @@ export default function PreviewBreakpoint({
   ]
 
   return (
-    <>
+    <div className="seg seg--wide" role="group" aria-label="Preview width">
       {componentBreakpoints.map(
         ({
           name: breakpointName,
           icon: breakpointIcon,
           width: breakpointWidth,
         }) => (
-          // <PreviewBreakpoints
-          //   key={breakpointName}
-          //   breakpointText={breakpointName}
-          //   breakpointEmoji={breakpointEmoji}
-          //   breakpointWidth={breakpointWidth}
-          //   handleSetPreviewWidth={setPreviewWidth}
-          //   breakpointActive={previewWidth === breakpointWidth}
-          // />
-
           <button
             key={breakpointName}
+            type="button"
             onClick={() => handleSetPreviewWidth(breakpointWidth)}
+            aria-pressed={previewWidth == breakpointWidth}
+            aria-label={breakpointName}
           >
-            <ButtonStyle
-              buttonIcon={breakpointIcon}
-              buttonActive={previewWidth == breakpointWidth}
-            />
+            {breakpointIcon}
           </button>
         )
       )}
-    </>
+    </div>
   )
 }

@@ -1,0 +1,28 @@
+<!-- Thinking and streaming -->
+<div class="w-full space-y-3 font-mono text-sm leading-6 text-slate-800 dark:text-slate-200">
+  <!-- Thinking block -->
+  <details class="group px-2" open>
+    <summary class="cursor-pointer list-none italic text-slate-500 dark:text-slate-400">
+      <span class="not-italic" aria-hidden="true">∴</span> Thought for 6s
+      <span class="not-italic group-open:hidden">[+]</span>
+      <span class="hidden not-italic group-open:inline">[-]</span>
+    </summary>
+    <div
+      class="ml-1 mt-1 border-l border-dashed border-slate-300 pl-4 italic text-slate-500 dark:text-slate-400 dark:border-slate-700"
+    >
+      <p>The route reads params synchronously, but they are a promise now.</p>
+      <p>Two pages are affected. Await both, then rebuild to confirm.</p>
+    </div>
+  </details>
+  <!-- Streaming message -->
+  <div class="flex gap-2 px-2">
+    <span class="select-none text-blue-600" aria-hidden="true">●</span>
+    <p>
+      Both dynamic routes read their params before awaiting them. I will update the two
+      pages and re-run the bui<span
+        class="ml-px inline-block h-4 w-2 animate-pulse bg-blue-600 align-text-bottom"
+        aria-hidden="true"
+      ></span>
+    </p>
+  </div>
+</div>

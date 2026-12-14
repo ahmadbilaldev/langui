@@ -1,0 +1,35 @@
+<!-- Activity spinner -->
+<div class="w-full space-y-2 font-mono text-sm leading-6 text-slate-800 dark:text-slate-200">
+  <div class="flex flex-wrap items-center gap-x-2 px-2" role="status">
+    <span class="inline-block animate-spin text-blue-600" aria-hidden="true">✻</span>
+    <span class="text-blue-600">Compacting conversation…</span>
+    <span class="text-slate-500 dark:text-slate-400">(12s · ↑ 3.2k tokens · esc to interrupt)</span>
+  </div>
+  <div class="flex items-center gap-2 px-2">
+    <span class="w-20 shrink-0 text-slate-500 dark:text-slate-400">indexing</span>
+    <span
+      class="truncate"
+      role="progressbar"
+      aria-label="Indexing"
+      aria-valuemin="0"
+      aria-valuemax="100"
+      aria-valuenow="60"
+      ><span class="text-blue-600">████████████</span
+      ><span class="text-slate-300 dark:text-slate-700">░░░░░░░░</span></span
+    >
+    <span class="shrink-0">60%</span>
+  </div>
+  <div class="flex items-center gap-2 px-2">
+    <span class="w-20 shrink-0 text-slate-500 dark:text-slate-400">tests</span>
+    <span
+      class="truncate"
+      role="progressbar"
+      aria-label="Tests"
+      aria-valuemin="0"
+      aria-valuemax="100"
+      aria-valuenow="100"
+      ><span class="text-green-600">████████████████████</span></span
+    >
+    <span class="shrink-0 text-green-600">done</span>
+  </div>
+</div>

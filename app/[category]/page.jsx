@@ -1,10 +1,8 @@
 import matter from 'gray-matter'
 import { join } from 'path'
 import { promises as fs } from 'fs'
-import HeroPattern from '@component/HeroPattern'
-import HeroGradient from '@component/HeroGradient'
-import BrandLogo from '@component/BrandLogo'
 import CollectionGrid from '@component/CollectionGrid'
+import { getComponentCode, getThumbnailHtml } from '@util/catalogue'
 
 export async function generateMetadata({ params }) {
   const { categoryData } = await getCategory(await params)
@@ -18,7 +16,7 @@ export async function generateMetadata({ params }) {
       url: 'https://www.LangUI.dev/',
       siteName: 'LangUI',
       type: 'website',
-      image: 'https://www.LangUI.dev/og.png',
+      images: ['https://www.LangUI.dev/og.png'],
     },
     twitter: {
       card: 'summary_large_image',
@@ -31,7 +29,13 @@ export async function generateMetadata({ params }) {
 export const dynamicParams = false
 
 export async function generateStaticParams() {
-  return [{ category: 'components' }]
+  const categorySlugs = await fs.readdir(
+    join(process.cwd(), '/src/data/categories')
+  )
+
+  return categorySlugs.map((categorySlug) => ({
+    category: categorySlug.replace('.mdx', ''),
+  }))
 }
 
 async function getCategory(params) {
@@ -48,7 +52,7 @@ async function getCategory(params) {
 
   const componentItems = await Promise.all(
     componentSlugs
-      .filter((componentSlug) => componentSlug.includes(categorySlug))
+      .filter((componentSlug) => componentSlug.startsWith(`${categorySlug}-`))
       .map(async (componentSlug) => {
         const componentPath = join(componentsPath, componentSlug)
         const componentItem = await fs.readFile(componentPath, 'utf-8')
@@ -62,12 +66,38 @@ async function getCategory(params) {
         )
         const componentCount = Object.values(componentData.components).length
 
+        // The thumbnail runs the collection's fullest component.
+        const previews = await Promise.all(
+          Object.entries(componentData.components).map(
+            async ([previewId, previewItem]) => ({
+              previewItem,
+              previewCode: await getComponentCode(
+                categorySlug,
+                componentSlugTrue,
+                previewId,
+                !!previewItem.dark
+              ),
+            })
+          )
+        )
+        const { previewItem, previewCode } = previews.reduce(
+          (fullest, preview) =>
+            preview.previewCode.length > fullest.previewCode.length
+              ? preview
+              : fullest
+        )
+
         return {
           title: componentData.title,
           slug: componentSlugTrue,
           category: componentData.category,
           emoji: componentData.emoji,
+          glyph: componentData.glyph || '',
           count: componentCount,
+          preview: getThumbnailHtml(
+            previewCode,
+            previewItem.container || componentData.container
+          ),
         }
       })
   )
@@ -81,24 +111,27 @@ async function getCategory(params) {
 export default async function Page({ params }) {
   const { categoryData, componentItems } = await getCategory(await params)
 
+  const componentCount = componentItems.reduce(
+    (count, componentItem) => count + componentItem.count,
+    0
+  )
+  const categoryHeadline =
+    categoryData.headline ||
+    'responsive and dark mode enabled components to build your AI LLM apps.'
+
   return (
     <>
-      <section className="relative isolate overflow-hidden bg-slate-900">
-        <HeroGradient />
-        <HeroPattern />
-        <div className="mx-auto max-w-7xl px-6 py-24 sm:pb-32 lg:px-3 lg:py-32 xl:px-6">
-          <div className="flex-shrink-0 text-center lg:mx-auto lg:max-w-6xl lg:pt-8">
-            <BrandLogo withText={false} size={'16'} />
+      <section className="banner">
+        <div className="container">
+          <h1>
+            {componentCount} {categoryHeadline}
+          </h1>
+        </div>
+      </section>
 
-            <h1 className="mx-auto mt-10 max-w-6xl bg-gradient-to-r from-gray-200/60 via-gray-200 to-gray-200/60 bg-clip-text text-center text-4xl font-bold tracking-tight text-transparent sm:text-5xl md:text-6xl">
-              <span className="underline decoration-blue-600">50+</span>{' '}
-              responsive and dark mode enabled components to build your AI LLM
-              apps.
-            </h1>
-          </div>
-          <div className="mt-10 sm:mt-20">
-            <CollectionGrid componentItems={componentItems} />
-          </div>
+      <section className="pb-section">
+        <div className="container">
+          <CollectionGrid componentItems={componentItems} />
         </div>
       </section>
     </>

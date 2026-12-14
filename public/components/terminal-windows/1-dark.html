@@ -1,0 +1,52 @@
+<!-- Session window -->
+<div class="w-full border border-slate-300 bg-slate-50 dark:border-slate-700 dark:bg-slate-950 font-mono text-sm leading-6 text-slate-800 dark:text-slate-200">
+  <!-- Title bar -->
+  <div
+    class="flex items-center justify-between border-b border-slate-300 px-3 text-xs leading-7 text-slate-500 dark:text-slate-400 dark:border-slate-700"
+  >
+    <span aria-hidden="true">[●] [●] [●]</span>
+    <span class="truncate px-2">agent — ~/langui — 80×24</span>
+    <span aria-hidden="true">─ □ ×</span>
+  </div>
+  <!-- Session -->
+  <div class="space-y-3 p-3">
+    <div class="flex gap-2 bg-slate-200 px-2 dark:bg-slate-800">
+      <span class="select-none text-slate-500 dark:text-slate-400" aria-hidden="true">&gt;</span>
+      <p>add a terminal link to the header</p>
+    </div>
+    <div>
+      <div class="flex gap-2 px-2">
+        <span class="select-none text-green-600" aria-hidden="true">●</span>
+        <p class="truncate"><span class="font-bold">Edit</span>(src/components/Header.jsx)</p>
+      </div>
+      <div class="flex gap-2 pl-6 text-slate-500 dark:text-slate-400">
+        <span class="select-none" aria-hidden="true">└</span>
+        <p>Added 5 lines</p>
+      </div>
+    </div>
+    <div class="flex gap-2 px-2">
+      <span class="select-none text-blue-600" aria-hidden="true">●</span>
+      <p>Added. The link sits next to Components in the top navigation.</p>
+    </div>
+  </div>
+  <!-- Prompt -->
+  <div
+    class="flex items-center gap-2 border-t border-dashed border-slate-300 px-3 py-2 dark:border-slate-700"
+  >
+    <span class="select-none font-bold text-blue-600" aria-hidden="true">❯</span>
+    <label for="terminal-session-prompt" class="sr-only">Enter your prompt</label>
+    <input
+      id="terminal-session-prompt"
+      type="text"
+      class="w-full border-0 bg-transparent p-0 font-mono text-sm caret-blue-600 placeholder-slate-400 focus:outline-none focus:ring-0 dark:placeholder-slate-600"
+      placeholder="ask anything_"
+    />
+  </div>
+  <!-- Status bar -->
+  <div
+    class="flex flex-wrap justify-between gap-x-4 border-t border-slate-300 px-3 text-xs leading-6 text-slate-500 dark:text-slate-400 dark:border-slate-700"
+  >
+    <span>open-large · ⎇ main</span>
+    <span><span class="text-blue-600">▰▰</span>▱▱▱▱▱▱▱▱ 18% context</span>
+  </div>
+</div>

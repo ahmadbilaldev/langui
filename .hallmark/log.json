@@ -1,0 +1,36 @@
+[
+  {
+    "mode": "redesign",
+    "depth": "full",
+    "scope": "site",
+    "shape": "Workbench",
+    "theme": "brand",
+    "axes": "dark/grotesk-sans/cool",
+    "hero": "Stage",
+    "nav": "edge-aligned",
+    "footer": "colophon block",
+    "imagery": "product, live (the library components in frames)",
+    "photos": [],
+    "entry": "/",
+    "fingerprint": "left head \u00b7 split then index then rows \u00b7 hairlines and one paper change \u00b7 solid primary \u00b7 live product frames \u00b7 no reveal",
+    "sections": [
+      "Stage hero with Switcher",
+      "Showcase (one component with its tools)",
+      "Index on a band",
+      "Rows beside a head",
+      "Footer"
+    ],
+    "signature": "the library components running live in the hero, switched between terminal and web",
+    "waived": [
+      "39b",
+      "44c",
+      "59",
+      "78"
+    ],
+    "prompt": "redesign the LangUI site keeping its identity",
+    "draw": "56b840",
+    "genre": "modern-minimal",
+    "job": "try",
+    "date": "2026-12-14"
+  }
+]

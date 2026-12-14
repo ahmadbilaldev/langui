@@ -1,0 +1,51 @@
+<!-- Tool call results -->
+<div class="w-full space-y-3 font-mono text-sm leading-6 text-slate-800 dark:text-slate-200">
+  <!-- Completed -->
+  <div class="px-2">
+    <div class="flex gap-2">
+      <span class="select-none text-green-600" aria-hidden="true">●</span>
+      <p class="truncate"><span class="font-bold">Read</span>(src/styles/site.css)</p>
+    </div>
+    <div class="flex gap-2 pl-4 text-slate-500 dark:text-slate-400">
+      <span class="select-none" aria-hidden="true">└</span>
+      <p>Read 9 lines</p>
+    </div>
+  </div>
+  <!-- Completed with output -->
+  <div class="px-2">
+    <div class="flex gap-2">
+      <span class="select-none text-green-600" aria-hidden="true">●</span>
+      <p class="truncate"><span class="font-bold">Bash</span>(yarn build)</p>
+    </div>
+    <div class="flex gap-2 pl-4 text-slate-500 dark:text-slate-400">
+      <span class="select-none" aria-hidden="true">├</span>
+      <p class="truncate">✓ Compiled successfully in 636ms</p>
+    </div>
+    <div class="flex gap-2 pl-4 text-slate-500 dark:text-slate-400">
+      <span class="select-none" aria-hidden="true">└</span>
+      <p>… +14 lines <button class="underline hover:text-blue-600">(expand)</button></p>
+    </div>
+  </div>
+  <!-- Failed -->
+  <div class="px-2">
+    <div class="flex gap-2">
+      <span class="select-none text-red-600" aria-hidden="true">●</span>
+      <p class="truncate"><span class="font-bold">Bash</span>(yarn lint)</p>
+    </div>
+    <div class="flex gap-2 pl-4 text-red-600 dark:text-red-500">
+      <span class="select-none" aria-hidden="true">└</span>
+      <p>Error: exit code 1 · 5 problems</p>
+    </div>
+  </div>
+  <!-- Running -->
+  <div class="px-2">
+    <div class="flex gap-2">
+      <span class="animate-pulse select-none text-blue-600" aria-hidden="true">●</span>
+      <p class="truncate"><span class="font-bold">Search</span>(pattern: "useSearchParams")</p>
+    </div>
+    <div class="flex gap-2 pl-4 text-slate-500 dark:text-slate-400">
+      <span class="select-none" aria-hidden="true">└</span>
+      <p>Running…</p>
+    </div>
+  </div>
+</div>

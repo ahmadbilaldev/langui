@@ -1,8 +1,7 @@
-export default function IconGithub({ size = '5' }) {
+export default function IconGithub() {
   return (
     <svg
       aria-hidden="true"
-      className={`h-${size} w-${size}`}
       fill="currentColor"
       viewBox="0 0 24 24"
     >
