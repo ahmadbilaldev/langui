@@ -1,22 +1,31 @@
 import Link from 'next/link'
 
-export default function HeaderMenuLinks({ menuLinks, navClass, ulClass }) {
+export default function HeaderMenuLinks({
+  menuLinks,
+  navClass,
+  ulClass,
+  currentPath = '',
+}) {
   return (
-    <nav aria-label="Page Nav" className={navClass && navClass}>
-      <ul className={ulClass && ulClass}>
+    <nav aria-label="Page Nav" className={navClass}>
+      <ul className={ulClass}>
         {menuLinks.map((menuLink) => {
+          const isCurrent =
+            !menuLink.external &&
+            `${currentPath}/`.startsWith(menuLink.href)
+
           return (
             <li key={menuLink.href}>
               <Link
                 href={menuLink.href}
+                className="nav-link"
+                aria-current={isCurrent ? 'page' : undefined}
                 {...(menuLink.external && {
                   target: '_blank',
                   rel: 'noreferrer',
                 })}
               >
-                <div className="block rounded-lg px-3 py-2 text-sm font-semibold text-slate-200 hover:bg-slate-800">
-                  {menuLink.title}
-                </div>
+                {menuLink.title}
               </Link>
             </li>
           )

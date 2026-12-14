@@ -2,13 +2,11 @@ import { useState, useEffect } from 'react'
 
 import { useCopyToClipboard } from 'react-use'
 
-import ButtonStyle from '@component/ButtonStyle'
-
 export default function PreviewCopy({ componentCode = '' }) {
   const IconCopy = (
     <svg
       xmlns="http://www.w3.org/2000/svg"
-      className="h-4 w-4"
+      aria-hidden="true"
       viewBox="0 0 24 24"
       strokeWidth="2"
       stroke="currentColor"
@@ -25,7 +23,7 @@ export default function PreviewCopy({ componentCode = '' }) {
   const IconCopied = (
     <svg
       xmlns="http://www.w3.org/2000/svg"
-      className="h-4 w-4"
+      aria-hidden="true"
       viewBox="0 0 24 24"
       strokeWidth="2"
       stroke="currentColor"
@@ -43,14 +41,12 @@ export default function PreviewCopy({ componentCode = '' }) {
   const [buttonText, setButtonText] = useState('Copy')
   const [buttonIcon, setButtonIcon] = useState(IconCopy)
   const [copyStatus, copyToClipboard] = useCopyToClipboard()
-  const buttonActive = buttonText === 'Copied'
-
   function handleCopyToClipboard() {
     copyToClipboard(componentCode)
 
     if (copyStatus.error) {
-      setButtonText('Error')
-      setButtonIcon('🚨')
+      setButtonText('Copy failed')
+      setButtonIcon(IconCopy)
 
       return
     }
@@ -65,12 +61,14 @@ export default function PreviewCopy({ componentCode = '' }) {
   }
 
   return (
-    <button className="hidden sm:block" onClick={handleCopyToClipboard}>
-      <ButtonStyle
-        buttonIcon={buttonIcon}
-        buttonText={buttonText}
-        buttonActive={buttonActive}
-      />
+    <button
+      type="button"
+      className="btn btn--quiet btn--sm"
+      onClick={handleCopyToClipboard}
+      aria-live="polite"
+    >
+      {buttonIcon}
+      {buttonText}
     </button>
   )
 }

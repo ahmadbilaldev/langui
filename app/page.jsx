@@ -1,62 +1,83 @@
-import matter from 'gray-matter'
-import { join } from 'path'
-import { promises as fs } from 'fs'
 import HeroBanner from '@component/HeroBanner'
+import HeroFeatures from '@component/HeroFeatures'
+import HomeCatalogue from '@component/HomeCatalogue'
+import HomePlayground from '@component/HomePlayground'
+import { getCatalogue, getComponentCode } from '@util/catalogue'
+import { componentPreviewHtml } from '@util/transformers'
 
-async function getComponents() {
-  const componentsPath = join(process.cwd(), '/src/data/components')
-  const categoriesPath = join(process.cwd(), '/src/data/categories')
-
-  const categorySlugs = ['components']
-  const componentSlugs = await fs.readdir(componentsPath)
-
-  const componentsByCategory = await Promise.all(
-    categorySlugs.map(async (categorySlug) => {
-      const categoryPath = join(categoriesPath, `${categorySlug}.mdx`)
-      const categoryItem = await fs.readFile(categoryPath, 'utf-8')
-
-      const { data: categoryData } = matter(categoryItem)
-
-      const componentItems = await Promise.all(
-        componentSlugs
-          .filter((componentSlug) => componentSlug.includes(categorySlug))
-          .map(async (componentSlug) => {
-            const componentPath = join(componentsPath, componentSlug)
-            const componentItem = await fs.readFile(componentPath, 'utf-8')
-
-            const { data: componentData } = matter(componentItem)
-
-            const componentSlugFormatted = componentSlug.replace('.mdx', '')
-            const componentSlugTrue = componentSlugFormatted.replace(
-              `${componentData.category}-`,
-              ''
-            )
-            const componentCount = Object.values(
-              componentData.components
-            ).length
-
-            return {
-              title: componentData.title,
-              slug: componentSlugTrue,
-              category: componentData.category,
-              count: componentCount,
-            }
-          })
-      )
-
-      return {
-        categoryTitle: categoryData.title,
-        componentItems,
-      }
-    })
-  )
-
-  return componentsByCategory
-}
+// The components the home page runs live. Each is a file the library ships.
+const heroTerminal = [
+  ['terminal', 'tool-calls', 1],
+  ['terminal', 'prompt-inputs', 2],
+  ['terminal', 'status-lines', 1],
+]
+const heroWeb = ['components', 'prompt-containers', 4]
+const playground = ['components', 'prompt-messages', 2]
 
 export default async function Page() {
-  // TODO: If we have more than one categories in the future
-  // const componentsByCategory = await getComponents()
+  const catalogue = await getCatalogue()
 
-  return <HeroBanner />
+  const terminalCode = await Promise.all(
+    heroTerminal.map((component) => getComponentCode(...component))
+  )
+  const webCode = await getComponentCode(...heroWeb)
+
+  const frames = [
+    {
+      id: 'terminal',
+      label: 'Terminal',
+      title: 'Terminal components: tool calls, a prompt and a status bar',
+      // The status bar needs a line to itself, so it steps aside in a
+      // narrow frame.
+      html: componentPreviewHtml(
+        `${terminalCode[0]}
+        ${terminalCode[1]}
+        <div class="hero-status">${terminalCode[2]}</div>
+        <style>@media (max-width: 42rem) { .hero-status { display: none; } }</style>`,
+        'flex min-h-screen flex-col justify-center gap-6 p-4',
+        true
+      ),
+    },
+    {
+      id: 'web',
+      label: 'Web',
+      title: 'Web component: a prompt container',
+      html: componentPreviewHtml(webCode, 'p-2', true),
+    },
+  ]
+
+  const [playgroundCategory, playgroundSlug, playgroundId] = playground
+  const playgroundCollection = catalogue
+    .find((category) => category.slug === playgroundCategory)
+    .collections.find((collection) => collection.slug === playgroundSlug)
+  const playgroundItem = playgroundCollection.components[playgroundId]
+
+  const playgroundData = {
+    id: String(playgroundId),
+    title: playgroundItem.title,
+    slug: playgroundSlug,
+    category: playgroundCategory,
+    container: playgroundItem.container || '',
+    creator: playgroundItem.creator || '',
+    dark: !!playgroundItem.dark,
+    interactive: !!playgroundItem.interactive,
+    initialCode: await getComponentCode(
+      playgroundCategory,
+      playgroundSlug,
+      playgroundId,
+      !!playgroundItem.dark
+    ),
+  }
+
+  return (
+    <>
+      <HeroBanner frames={frames} />
+      <HomePlayground
+        componentData={playgroundData}
+        componentContainer={playgroundCollection.container}
+      />
+      <HomeCatalogue catalogue={catalogue} />
+      <HeroFeatures />
+    </>
+  )
 }

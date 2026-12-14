@@ -1,10 +1,9 @@
 import 'prismjs/themes/prism-okaidia.css'
 import '@style/site.css'
 import { Suspense } from 'react'
-import { Poppins } from 'next/font/google'
+import { JetBrains_Mono, Poppins, Rethink_Sans } from 'next/font/google'
 import Footer from '@component/Footer'
 import Header from '@component/Header'
-import Banner from '@component/Banner'
 import Analytics from '@/components/Analytics'
 import { Analytics as VercelAnalytics } from '@vercel/analytics/react'
 
@@ -12,7 +11,21 @@ const poppins = Poppins({
   variable: '--font-poppins',
   display: 'swap',
   subsets: ['latin'],
-  weight: ['400', '500', '700', '800', '900'],
+  weight: ['400', '800'],
+})
+
+const rethink = Rethink_Sans({
+  variable: '--font-rethink',
+  display: 'swap',
+  subsets: ['latin'],
+  weight: ['400', '500', '700'],
+})
+
+const jetbrains = JetBrains_Mono({
+  variable: '--font-jetbrains',
+  display: 'swap',
+  subsets: ['latin'],
+  weight: ['400'],
 })
 
 export const metadata = {
@@ -39,7 +52,7 @@ export const metadata = {
 export default function RootLayout({ children }) {
   return (
     <html
-      className={`${poppins.variable} h-full scroll-smooth`}
+      className={`${poppins.variable} ${rethink.variable} ${jetbrains.variable} overflow-x-clip scroll-smooth`}
       lang="en"
       dir="ltr"
     >
@@ -55,9 +68,8 @@ export default function RootLayout({ children }) {
         </Suspense>
       )}
       <VercelAnalytics />
-      <body className="bg-slate-900 antialiased">
+      <body className="overflow-x-clip">
         <Header />
-        <Banner />
         <main>{children}</main>
         <Footer />
       </body>

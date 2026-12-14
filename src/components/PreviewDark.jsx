@@ -5,7 +5,7 @@ export default function PreviewDark({ isDarkMode, handleSetIsDarkMode }) {
       fill="none"
       viewBox="0 0 24 24"
       stroke="currentColor"
-      className="inline-flex h-4 w-4"
+      aria-hidden="true"
     >
       <path
         strokeLinecap="round"
@@ -20,7 +20,7 @@ export default function PreviewDark({ isDarkMode, handleSetIsDarkMode }) {
     <svg
       xmlns="http://www.w3.org/2000/svg"
       fill="none"
-      className="inline-flex h-4 w-4"
+      aria-hidden="true"
       viewBox="0 0 24 24"
       stroke="currentColor"
     >
@@ -34,35 +34,25 @@ export default function PreviewDark({ isDarkMode, handleSetIsDarkMode }) {
   )
 
   return (
-    <div className="flex flex-col">
-      <div className="flex justify-center">
-        <div className="rounded-lg border border-slate-200/20">
-          <div className="flex text-xs font-semibold leading-5">
-            <button
-              onClick={() => handleSetIsDarkMode(!isDarkMode)}
-              disabled={isDarkMode}
-              className={
-                `flex w-auto gap-2 rounded-lg px-4 py-2 focus:outline-none` +
-                ` ` +
-                (isDarkMode ? `bg-blue-600 text-slate-50` : `text-slate-300`)
-              }
-            >
-              {darkIcon}
-            </button>
-            <button
-              onClick={() => handleSetIsDarkMode(!isDarkMode)}
-              disabled={!isDarkMode}
-              className={
-                `flex gap-2 rounded-lg px-4 py-2.5 focus:outline-none` +
-                ` ` +
-                (!isDarkMode ? `bg-blue-600 text-slate-50` : `text-slate-300`)
-              }
-            >
-              {lightIcon}
-            </button>
-          </div>
-        </div>
-      </div>
+    <div className="seg" role="group" aria-label="Mode">
+      <button
+        type="button"
+        onClick={() => handleSetIsDarkMode(!isDarkMode)}
+        disabled={isDarkMode}
+        aria-pressed={isDarkMode}
+        aria-label="Dark"
+      >
+        {darkIcon}
+      </button>
+      <button
+        type="button"
+        onClick={() => handleSetIsDarkMode(!isDarkMode)}
+        disabled={!isDarkMode}
+        aria-pressed={!isDarkMode}
+        aria-label="Light"
+      >
+        {lightIcon}
+      </button>
     </div>
   )
 }

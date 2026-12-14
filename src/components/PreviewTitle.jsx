@@ -1,16 +1,17 @@
-export default function PreviewTitle({ componentTitle, componentHash }) {
+export default function PreviewTitle({
+  componentTitle,
+  componentHash,
+  headingLevel = 2,
+}) {
+  const Heading = `h${headingLevel}`
+
   return (
-    <h2 className="text-lg font-semibold text-slate-200 sm:text-xl">
-      <a href={`#${componentHash}`} className="group relative inline-block">
-        <span
-          aria-hidden="true"
-          className="hidden group-hover:opacity-25 lg:absolute lg:inset-y-0 lg:-left-6 lg:block lg:opacity-0 lg:transition"
-        >
-          #
-        </span>
+    <Heading className="sample__title">
+      <a href={`#${componentHash}`}>
+        <span aria-hidden="true">#</span>
 
         {componentTitle}
       </a>
-    </h2>
+    </Heading>
   )
 }

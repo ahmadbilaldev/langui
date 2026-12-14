@@ -1,3 +1,5 @@
+'use client'
+
 import { useEffect, useRef, useState } from 'react'
 
 import { useInView } from 'react-intersection-observer'
@@ -15,12 +17,36 @@ import PreviewView from '@component/PreviewView'
 export default function ComponentPreview({
   componentData,
   componentContainer,
+  headingLevel = 2,
 }) {
   const refIframe = useRef(null)
 
-  const [componentCode, setComponentCode] = useState('')
-  const [componentHtml, setComponentHtml] = useState('')
-  const [componentJsx, setComponentJsx] = useState('')
+  const {
+    id: componentId,
+    title: componentTitle,
+    slug: componentSlug,
+    category: componentCategory,
+    container: componentSpace,
+    dark: componentHasDark,
+    interactive: componentHasInteractive,
+    initialCode = '',
+  } = componentData
+
+  const trueComponentContainer = componentSpace
+    ? componentSpace
+    : componentContainer
+
+  // The page hands over the markup it was built with, so the preview is on
+  // screen before any script runs.
+  const [componentCode, setComponentCode] = useState(initialCode)
+  const [componentHtml, setComponentHtml] = useState(
+    initialCode
+      ? componentPreviewHtml(initialCode, trueComponentContainer, true)
+      : ''
+  )
+  const [componentJsx, setComponentJsx] = useState(
+    initialCode ? componentPreviewJsx(initialCode) : ''
+  )
   const [showPreview, setShowPreview] = useState(true)
   const [previewWidth, setPreviewWidth] = useState('100%')
   const [isDarkMode, setIsDarkMode] = useState(true)
@@ -32,24 +58,10 @@ export default function ComponentPreview({
     triggerOnce: true,
   })
 
-  const {
-    id: componentId,
-    title: componentTitle,
-    slug: componentSlug,
-    category: componentCategory,
-    container: componentSpace,
-    dark: componentHasDark,
-    interactive: componentHasInteractive,
-  } = componentData
-
-  const trueComponentContainer = componentSpace
-    ? componentSpace
-    : componentContainer
-
   const componentHash = `component-${componentId}`
 
   useEffect(() => {
-    if (inView) {
+    if (inView && !initialCode) {
       fetchHtml({
         useDark: isDarkMode,
       })
@@ -100,64 +112,54 @@ export default function ComponentPreview({
   }
 
   return (
-    <div className="-mt-20 pt-20" ref={ref} id={componentHash}>
-      <div className="space-y-8">
+    <div className="sample" ref={ref} id={componentHash}>
+      <div className="sample__bar">
         <PreviewTitle
           componentTitle={componentTitle}
           componentHash={componentHash}
+          headingLevel={headingLevel}
         />
 
-        <div className="lg:flex lg:flex-row-reverse lg:items-end">
-          {componentCode && (
-            <div className="flex items-end gap-4">
-              <PreviewView
-                handleSetShowPreview={setShowPreview}
-                showPreview={showPreview}
-              />
-
-              {componentHasDark && (
-                <PreviewDark
-                  isDarkMode={isDarkMode}
-                  handleSetIsDarkMode={setIsDarkMode}
-                />
-              )}
-
-              <PreviewCopy
-                componentCode={isJsx ? componentJsx : componentCode}
-              />
-            </div>
-          )}
-
-          <div className="lg:justify-en hidden lg:flex lg:flex-1 lg:gap-4">
+        {componentCode && (
+          <div className="sample__tools">
             <PreviewBreakpoints
               handleSetPreviewWidth={setPreviewWidth}
               previewWidth={previewWidth}
-              // breakpointActive={previewWidth === breakpointWidth}
-            />
-          </div>
-        </div>
-
-        <div className="relative">
-          <div>
-            <PreviewIframe
-              showPreview={showPreview}
-              componentHtml={componentHtml}
-              componentTitle={componentTitle}
-              previewWidth={previewWidth}
-              refIframe={refIframe}
-              previewDark={componentHasDark && isDarkMode}
             />
 
-            <PreviewCode
+            <PreviewView
+              handleSetShowPreview={setShowPreview}
               showPreview={showPreview}
-              handleSetIsJsx={setIsJsx}
-              isJsx={isJsx}
-              showToggle={!isInteractive}
-              componentCode={isJsx ? componentJsx : componentCode}
             />
+
+            {componentHasDark && (
+              <PreviewDark
+                isDarkMode={isDarkMode}
+                handleSetIsDarkMode={setIsDarkMode}
+              />
+            )}
+
+            <PreviewCopy componentCode={isJsx ? componentJsx : componentCode} />
           </div>
-        </div>
+        )}
       </div>
+
+      <PreviewIframe
+        showPreview={showPreview}
+        componentHtml={componentHtml}
+        componentTitle={componentTitle}
+        previewWidth={previewWidth}
+        refIframe={refIframe}
+        previewDark={componentHasDark && isDarkMode}
+      />
+
+      <PreviewCode
+        showPreview={showPreview}
+        handleSetIsJsx={setIsJsx}
+        isJsx={isJsx}
+        showToggle={!isInteractive}
+        componentCode={isJsx ? componentJsx : componentCode}
+      />
     </div>
   )
 }

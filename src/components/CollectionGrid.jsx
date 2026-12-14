@@ -16,9 +16,9 @@ export default function CollectionGrid({ componentItems }) {
   const arrangedComponents = componentItems.sort(sortByPromptKeyword)
 
   return (
-    <ul className="grid grid-cols-1 gap-x-4 gap-y-6 sm:grid-cols-2 md:grid-cols-3">
+    <ul className="tiles">
       {arrangedComponents.map((componentData) => (
-        <li key={componentData.slug}>
+        <li key={componentData.slug} className="tile">
           <CollectionCard componentData={componentData} />
         </li>
       ))}

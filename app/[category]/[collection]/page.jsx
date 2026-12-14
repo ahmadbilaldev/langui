@@ -3,8 +3,9 @@ import { join } from 'path'
 import { promises as fs } from 'fs'
 import { MDXRemote } from 'next-mdx-remote/rsc'
 
-import Container from '@component/Container'
+import CollectionLinks from '@component/CollectionLinks'
 import ComponentsList from '@/components/ComponentsList'
+import { getCatalogue, getComponentCode } from '@util/catalogue'
 
 const mdxComponents = {
   ComponentsList,
@@ -24,7 +25,7 @@ export async function generateMetadata({ params }) {
       url: 'https://www.LangUI.dev/',
       siteName: 'LangUI',
       type: 'website',
-      image: 'https://www.LangUI.dev/og.png',
+      images: ['https://www.LangUI.dev/og.png'],
     },
     twitter: {
       card: 'summary_large_image',
@@ -72,33 +73,49 @@ export default async function Page({ params }) {
     await params
   )
 
+  const catalogue = await getCatalogue()
+
   const componentsData = {
     componentContainer: collectionData.container || '',
-    componentsData: Object.entries(collectionData.components).map(
-      ([componentId, componentItem]) => {
-        return {
-          id: componentId,
-          title: componentItem.title,
-          slug: collectionData.slug,
-          category: collectionData.category,
-          container: componentItem.container || '',
-          creator: componentItem.creator || '',
-          dark: !!componentItem.dark,
-          interactive: !!componentItem.interactive,
+    componentsData: await Promise.all(
+      Object.entries(collectionData.components).map(
+        async ([componentId, componentItem]) => {
+          return {
+            id: componentId,
+            title: componentItem.title,
+            slug: collectionData.slug,
+            category: collectionData.category,
+            container: componentItem.container || '',
+            creator: componentItem.creator || '',
+            dark: !!componentItem.dark,
+            interactive: !!componentItem.interactive,
+            initialCode: await getComponentCode(
+              collectionData.category,
+              collectionData.slug,
+              componentId,
+              !!componentItem.dark
+            ),
+          }
         }
-      }
+      )
     ),
   }
 
   return (
-    <Container classNames="px-4 max-w-screen-xl py-24 lg:py-32">
-      <div className="prose prose-h1:text-slate-200 prose-h1:mb-12 max-w-none">
+    <div className="container workbench">
+      <CollectionLinks
+        catalogue={catalogue}
+        currentCategory={collectionData.category}
+        currentCollection={collectionData.slug}
+      />
+
+      <div className="min-w-0">
         <MDXRemote
           source={collectionContent}
           components={mdxComponents}
           options={{ scope: componentsData, blockJS: false }}
         />
       </div>
-    </Container>
+    </div>
   )
 }

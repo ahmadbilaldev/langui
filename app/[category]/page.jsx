@@ -1,10 +1,8 @@
 import matter from 'gray-matter'
 import { join } from 'path'
 import { promises as fs } from 'fs'
-import HeroPattern from '@component/HeroPattern'
-import HeroGradient from '@component/HeroGradient'
-import BrandLogo from '@component/BrandLogo'
 import CollectionGrid from '@component/CollectionGrid'
+import { getComponentCode, getThumbnailHtml } from '@util/catalogue'
 
 export async function generateMetadata({ params }) {
   const { categoryData } = await getCategory(await params)
@@ -18,7 +16,7 @@ export async function generateMetadata({ params }) {
       url: 'https://www.LangUI.dev/',
       siteName: 'LangUI',
       type: 'website',
-      image: 'https://www.LangUI.dev/og.png',
+      images: ['https://www.LangUI.dev/og.png'],
     },
     twitter: {
       card: 'summary_large_image',
@@ -68,6 +66,27 @@ async function getCategory(params) {
         )
         const componentCount = Object.values(componentData.components).length
 
+        // The thumbnail runs the collection's fullest component.
+        const previews = await Promise.all(
+          Object.entries(componentData.components).map(
+            async ([previewId, previewItem]) => ({
+              previewItem,
+              previewCode: await getComponentCode(
+                categorySlug,
+                componentSlugTrue,
+                previewId,
+                !!previewItem.dark
+              ),
+            })
+          )
+        )
+        const { previewItem, previewCode } = previews.reduce(
+          (fullest, preview) =>
+            preview.previewCode.length > fullest.previewCode.length
+              ? preview
+              : fullest
+        )
+
         return {
           title: componentData.title,
           slug: componentSlugTrue,
@@ -75,6 +94,10 @@ async function getCategory(params) {
           emoji: componentData.emoji,
           glyph: componentData.glyph || '',
           count: componentCount,
+          preview: getThumbnailHtml(
+            previewCode,
+            previewItem.container || componentData.container
+          ),
         }
       })
   )
@@ -98,23 +121,17 @@ export default async function Page({ params }) {
 
   return (
     <>
-      <section className="relative isolate overflow-hidden bg-slate-900">
-        <HeroGradient />
-        <HeroPattern />
-        <div className="mx-auto max-w-7xl px-6 py-24 sm:pb-32 lg:px-3 lg:py-32 xl:px-6">
-          <div className="flex-shrink-0 text-center lg:mx-auto lg:max-w-6xl lg:pt-8">
-            <BrandLogo withText={false} size={'16'} />
+      <section className="banner">
+        <div className="container">
+          <h1>
+            {componentCount} {categoryHeadline}
+          </h1>
+        </div>
+      </section>
 
-            <h1 className="mx-auto mt-10 max-w-6xl bg-gradient-to-r from-gray-200/60 via-gray-200 to-gray-200/60 bg-clip-text text-center text-4xl font-bold tracking-tight text-transparent sm:text-5xl md:text-6xl">
-              <span className="underline decoration-blue-600">
-                {componentCount}
-              </span>{' '}
-              {categoryHeadline}
-            </h1>
-          </div>
-          <div className="mt-10 sm:mt-20">
-            <CollectionGrid componentItems={componentItems} />
-          </div>
+      <section className="pb-section">
+        <div className="container">
+          <CollectionGrid componentItems={componentItems} />
         </div>
       </section>
     </>

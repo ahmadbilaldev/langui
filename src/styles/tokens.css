@@ -1,0 +1,28 @@
+:root {
+  --space-3xs: 2px; --space-2xs: 4px; --space-xs: 8px; --space-sm: 12px; --space-md: 16px; --space-lg: 24px; --space-xl: 40px; --space-2xl: 64px; --space-3xl: 96px; --space-4xl: 144px;
+  --text-xs: 0.8125rem; --text-sm: 0.875rem; --text-md: 1rem; --text-lg: 1.25rem; --text-xl: 1.5625rem; --text-2xl: 1.953rem; --text-3xl: 2.441rem;
+  --text-display-s: clamp(2.25rem, 4vw + 0.5rem, 3.75rem); --text-display: clamp(2.75rem, 5vw + 1rem, 5.25rem);
+  --text-section: clamp(2rem, 2.5vw + 1rem, 3.5rem); --text-title: clamp(1.25rem, 0.75vw + 0.875rem, 1.625rem); --text-lead: clamp(1.125rem, 0.35vw + 1rem, 1.375rem);
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1); --ease-in: cubic-bezier(0.7, 0, 0.84, 0); --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --dur-micro: 120ms; --dur-short: 220ms; --dur-long: 420ms;
+  --color-error: oklch(52% 0.19 27); --color-success: oklch(50% 0.12 150);
+  --container: 1440px; --gutter: 64px; --gap-columns: 32px; --section-gap-s: 120px; --section-gap: 144px; --section-gap-l: 176px;
+  --z-base: 1; --z-raised: 10; --z-dropdown: 100; --z-sticky: 200; --z-sticky-nav: 300; --z-modal: 400; --z-toast: 500; --z-tooltip: 600;
+  /* The brand, read from the project: Tailwind slate and blue-600, converted to OKLCH. */
+  --color-paper: oklch(12.9% 0.041 264.7); --color-paper-2: oklch(20.8% 0.04 265.8); --color-paper-3: oklch(27.9% 0.037 260);
+  --color-ink: oklch(96.8% 0.007 247.9); --color-ink-2: oklch(86.9% 0.02 252.9); --color-muted: oklch(71.1% 0.035 256.8);
+  --color-rule: oklch(27.9% 0.037 260); --color-rule-2: oklch(37.2% 0.039 257.3); --color-edge: oklch(55.4% 0.041 257.4);
+  --color-accent: oklch(54.6% 0.215 262.9); --color-accent-2: oklch(48.8% 0.217 264.4); --color-accent-ink: oklch(98.4% 0.003 247.9);
+  --color-link: oklch(71.4% 0.143 254.6); --color-focus: oklch(71.4% 0.143 254.6);
+  --color-preview-light: oklch(96.8% 0.007 247.9);
+  /* Shades of Purple, the code theme the project credits, lifted into tokens (pure white punctuation takes the accent ink). */
+  --code-ink: oklch(93.8% 0.091 196.6); --code-comment: oklch(66.1% 0.227 304.7); --code-keyword: oklch(77.9% 0.173 66.6);
+  --code-attr: oklch(82.4% 0.141 70.2); --code-punctuation: var(--color-accent-ink); --code-number: oklch(70.8% 0.193 7);
+  --code-symbol: oklch(65.7% 0.074 242.2); --code-string: oklch(91.8% 0.169 139.8); --code-value: oklch(77.1% 0.128 123.2);
+  --code-quote: oklch(77.3% 0.027 250); --code-url: oklch(58.7% 0.17 255.6); --code-function: oklch(86.8% 0.178 94.1);
+  --code-id: oklch(86% 0.125 77); --code-selector: oklch(94.6% 0.049 79.2); --code-class: oklch(81% 0.18 325.7);
+  --font-display: var(--font-rethink), ui-sans-serif, system-ui, sans-serif; --font-body: var(--font-rethink), ui-sans-serif, system-ui, sans-serif;
+  --font-outlier: var(--font-jetbrains), ui-monospace, SFMono-Regular, Menlo, monospace; --font-wordmark: var(--font-poppins), ui-sans-serif, system-ui, sans-serif;
+  --radius-card: 12px; --radius-control: 8px; --radius-pill: 999px; --rule-hair: 1px; --shadow-card: none;
+  --tracking-display: -0.03em; --display-weight: 700; --nav-h: 64px;
+}

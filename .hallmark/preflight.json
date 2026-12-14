@@ -1,0 +1,12 @@
+{
+  "scanned": "2026-12-15",
+  "findings": {
+    "fonts": "Poppins via next/font (app/layout.jsx), used only by the wordmark; the body ran on the system sans",
+    "palette": "Tailwind slate and blue-600 utilities across src/components; no tokens",
+    "motion": "CSS transitions and animate-pulse only; no motion library (package.json)",
+    "spacing": "Tailwind default scale (src/styles/tailwind/site.config.js)",
+    "framework": "Next.js 16 app router, React 19, Tailwind 3.4 (package.json)"
+  },
+  "preserve": ["mascot", "Poppins wordmark", "slate and blue-600", "dark only", "preview, code and copy tools", "every link, field and handler"],
+  "introduce": ["tokens", "Rethink Sans and JetBrains Mono", "shape", "hero posture", "live product frames", "gates"]
+}

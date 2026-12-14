@@ -1,26 +1,32 @@
 import IconMenu from '@component/IconMenu'
 import MenuLinks from '@component/HeaderMenuLinks'
 
-export default function HeaderMenu({ showMenu, handleSetShowMenu, menuLinks }) {
+export default function HeaderMenu({
+  showMenu,
+  handleSetShowMenu,
+  menuLinks,
+  currentPath,
+}) {
   return (
-    <div className="flex items-center sm:hidden">
+    <div className="nav__menu">
       <button
+        type="button"
         onClick={() => handleSetShowMenu(!showMenu)}
-        className="text-slate-200 transition-colors duration-300 focus:text-blue-600"
+        aria-expanded={showMenu}
+        className="btn btn--quiet btn--nav btn--icon"
       >
         <IconMenu />
 
-        <span className="sr-only">Toggle menu</span>
+        <span className="visually-hidden">Toggle menu</span>
       </button>
 
       {showMenu && (
-        <div className="absolute inset-x-0 top-14 px-2">
-          <MenuLinks
-            menuLinks={menuLinks}
-            navClass="bg-slate-900 text-slate-200 mt-2 border p-4 border-slate-200/20 shadow-lg rounded-lg"
-            ulClass="space-y-8"
-          />
-        </div>
+        <MenuLinks
+          menuLinks={menuLinks}
+          currentPath={currentPath}
+          navClass="nav__panel"
+          ulClass="nav__panel-links"
+        />
       )}
     </div>
   )

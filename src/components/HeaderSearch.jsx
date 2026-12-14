@@ -67,27 +67,25 @@ export default function HeaderSearch() {
   }
 
   return (
-    <div ref={refDropdown} className="relative flex h-16 items-center">
-      <form role="search" className="flex max-w-xs sm:w-72 sm:max-w-sm md:w-96">
-        <label htmlFor="SiteSearch" className="sr-only">
+    <div ref={refDropdown} className="nav__search">
+      <form role="search" className="field-wrap">
+        <label htmlFor="SiteSearch" className="visually-hidden">
           Search
         </label>
-        <div className="absolute bottom-0 top-6 px-2 text-slate-500">
-          <svg
-            xmlns="http://www.w3.org/2000/svg"
-            className="h-4 w-4"
-            viewBox="0 0 24 24"
-            strokeWidth="2"
-            stroke="currentColor"
-            fill="none"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-          >
-            <path stroke="none" d="M0 0h24v24H0z" fill="none"></path>
-            <path d="M10 10m-7 0a7 7 0 1 0 14 0a7 7 0 1 0 -14 0"></path>
-            <path d="M21 21l-6 -6"></path>
-          </svg>
-        </div>
+        <svg
+          xmlns="http://www.w3.org/2000/svg"
+          aria-hidden="true"
+          viewBox="0 0 24 24"
+          strokeWidth="2"
+          stroke="currentColor"
+          fill="none"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+        >
+          <path stroke="none" d="M0 0h24v24H0z" fill="none"></path>
+          <path d="M10 10m-7 0a7 7 0 1 0 14 0a7 7 0 1 0 -14 0"></path>
+          <path d="M21 21l-6 -6"></path>
+        </svg>
         <input
           type="text"
           onInput={(e) => setSearchQuery(e.currentTarget.value)}
@@ -95,38 +93,33 @@ export default function HeaderSearch() {
           value={searchQuery}
           placeholder="Search"
           id="SiteSearch"
-          className="w-full rounded-lg border-slate-200/10 bg-slate-800 pl-8 text-sm text-slate-200 placeholder:text-slate-400"
+          autoComplete="off"
+          className="field"
         />
-
-        <button tabIndex={-1} className="sr-only">
+        <button tabIndex={-1} className="visually-hidden">
           Submit
         </button>
       </form>
 
       {showDropdown && (
-        <div className="absolute right-0 top-14 z-50 w-full rounded-lg border border-slate-200/10 bg-slate-800 shadow-lg">
+        <div className="menu">
           {!!searchResults.length ? (
-            <ul className="max-h-64 space-y-1 overflow-auto p-2">
+            <ul className="menu__list">
               {searchResults.map((searchResult) => (
                 <li key={searchResult.id}>
                   <Link
                     href={`/${searchResult.category.slug}/${searchResult.slug}`}
+                    className="menu__item"
                   >
-                    <div className="flex items-center justify-between rounded-md px-4 py-2 text-xs font-medium text-slate-200 hover:bg-slate-900 focus:bg-slate-50">
-                      <span>{searchResult.title}</span>
+                    <span>{searchResult.title}</span>
 
-                      <span className="block rounded bg-slate-900 px-1.5 py-0.5 text-[10px] text-white">
-                        {searchResult.category.title}
-                      </span>
-                    </div>
+                    <small>{searchResult.category.title}</small>
                   </Link>
                 </li>
               ))}
             </ul>
           ) : (
-            <div className="p-4 text-center text-sm text-slate-500">
-              No results found
-            </div>
+            <p className="menu__empty">No results found</p>
           )}
         </div>
       )}
