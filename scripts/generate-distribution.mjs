@@ -153,7 +153,7 @@ function llmsHeader() {
     '',
     `Every component is also published as a shadcn-compatible registry item at \`${siteUrl}/r/<name>.json\`, where \`<name>\` is the identifier shown in backticks below (catalog: ${siteUrl}/r/index.json). Install one as a React component with \`npx shadcn@latest add ${siteUrl}/r/<name>.json\`.`,
     '',
-    'Each component is a static HTML snippet styled only with Tailwind CSS utility classes (plus the `@tailwindcss/forms` plugin for form controls). There is no JavaScript and no runtime dependency. Dark mode uses Tailwind `dark:` classes, so one snippet covers both modes unless a separate dark variant is listed.',
+    'Each component is a static HTML snippet styled only with Tailwind CSS utility classes, with no plugins. There is no JavaScript and no runtime dependency. Dark mode uses Tailwind `dark:` classes, so one snippet covers both modes unless a separate dark variant is listed.',
     '',
     `- Website: ${siteUrl}`,
     '- Source: https://github.com/ahmadbilaldev/langui',
