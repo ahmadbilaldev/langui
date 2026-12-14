@@ -9,7 +9,8 @@
     "css": "yarn css:components",
     "css:components": "npx tailwindcss -i src/styles/components.css -o public/components.css -m",
     "watch": "yarn css -w",
-    "postbuild": "yarn css && next-sitemap --config sitemap.config.js"
+    "distribution": "node scripts/generate-distribution.mjs",
+    "postbuild": "yarn css && yarn distribution && next-sitemap --config sitemap.config.js"
   },
   "dependencies": {
     "@vercel/analytics": "^2.0.1",
