@@ -43,6 +43,29 @@ For documentation and components, visit [LangUI.dev](https://www.langui.dev/).
 
 - **⌘ Build**: Pair the components with a coding agent like [Command Code](https://commandcode.ai) to wire them into your app.
 
+## Install
+
+Every component is also published as a static registry, so tools and coding agents can install it without copy-pasting. Component names look like `components-prompt-inputs-1`; the full list is at [langui.dev/r/index.json](https://www.langui.dev/r/index.json).
+
+With the [shadcn CLI](https://ui.shadcn.com/docs/cli), which writes a React component to `components/langui/`:
+
+```sh
+npx shadcn@latest add https://www.langui.dev/r/components-prompt-inputs-1.json
+```
+
+With the LangUI CLI in this repo (not on npm yet), which needs no project setup:
+
+```sh
+node packages/cli/bin/langui.js list
+node packages/cli/bin/langui.js add components-prompt-inputs-1           # React component (.jsx)
+node packages/cli/bin/langui.js add components-prompt-inputs-1 --html    # raw HTML
+node packages/cli/bin/langui.js add components-prompt-inputs-1 --out src/components
+```
+
+For LLMs and agents, [langui.dev/llms.txt](https://www.langui.dev/llms.txt) indexes every component with the URL of its HTML, and [llms-full.txt](https://www.langui.dev/llms-full.txt) includes the markup inline.
+
+Components only need Tailwind CSS in your project. Dark mode uses Tailwind's `dark:` variant.
+
 ## Run locally
 
 ```sh
