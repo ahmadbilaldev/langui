@@ -4,26 +4,26 @@
   </a>
 </div>
 
-<h3 align="center">The perfect UI for your AI — Build & Deploy your own ChatGPT</h3>
+<h3 align="center">The perfect UI for your AI</h3>
 
 <p align="center">
-  <a href="https://github.com/LangbaseInc/LangUI/stargazers">
-    <img src="https://img.shields.io/github/stars/LangbaseInc/langui?style=for-the-badge&label=%E2%98%85%20STAR%20US&color=%23000000" alt="GitHub Stars">
+  <a href="https://github.com/ahmadbilaldev/langui/stargazers">
+    <img src="https://img.shields.io/github/stars/ahmadbilaldev/langui?style=for-the-badge&label=%E2%98%85%20STAR%20US&color=%23000000" alt="GitHub Stars">
   </a>
-  <a aria-label="License" href="https://github.com/LangbaseInc/langui/blob/main/LICENSE">
+  <a aria-label="License" href="https://github.com/ahmadbilaldev/langui/blob/main/LICENSE">
     <img src="https://img.shields.io/badge/license-MIT-blue.svg?style=for-the-badge&color=%23000000" alt="License">
   </a>
-  <a aria-label="Langbase logo" href="https://beta.langbase.com/">
-    <img src="https://img.shields.io/badge/DEPLOY%20ON-%E2%8C%98%20Langbase-000000.svg?style=for-the-badge&logo=%E2%8C%98%20Langbase&logoColor=000000">
+  <a aria-label="Command Code" href="https://commandcode.ai">
+    <img src="https://img.shields.io/badge/BUILT%20AT-Command%20Code-000000.svg?style=for-the-badge" alt="Command Code">
   </a>
 </p>
 <hr/>
 
-Trusted by some of the world's largest companies, developers, and investors, [LangUI](https://www.LangUI.dev) is a set of beautifully designed components that you can copy and paste to build your own ChatGPT. Free. Customizable. Open Source. 
+[LangUI](https://www.langui.dev) is a set of beautifully designed components that you can copy and paste to build the UI for your AI app. Free. Customizable. Open Source.
 
-[LangUI](https://www.LangUI.dev) is powered by Tailwind CSS with free components tailored for your AI and GPT projects. It offers a collection of beautiful, ready-to-use components to enhance the user interface of your AI applications, allowing you to focus on building the next best project while leaving the UI to LangUI.
+[LangUI](https://www.LangUI.dev) is powered by Tailwind CSS with free components tailored for your AI projects. It offers a collection of beautiful, ready-to-use components to enhance the user interface of your AI applications, allowing you to focus on building the next best project while leaving the UI to LangUI.
 
-> ⭐️ LangUI is Open Source and its 60+ components are completely free. Please star it to show your support!
+> ⭐️ LangUI is Open Source and its 50+ components are completely free. Please star it to show your support!
 
 ![LangUI](./screenshots/1.png)
 
@@ -35,35 +35,33 @@ For documentation and components, visit [LangUI.dev](https://www.langui.dev/).
 
 - LangUI components are ready-to-use, meaning you don't need to install or configure anything.
 
-- Browse [LangUI.dev](https://www.langui.dev/) and select a comopnent.
+- Browse [LangUI.dev](https://www.langui.dev/) and select a component.
 
 - Copy the desired component's code in HTML or JSX from the LangUI documentation.
 
 - Paste the code into your project's HTML or React/Vue/Angular components. Done.
 
-- **⌘ Deploy**: You can [deploy](https://beta.langbase.com/) your own ChatGPT built with LangUI on [Langbase.com by creating a chat pipe](https://langbase.com/docs/pipe/quickstart).
+- **⌘ Build**: Pair the components with a coding agent like [Command Code](https://commandcode.ai) to wire them into your app.
 
-## Docker deploy
-
-You can directly run using the image I have already built.
-```sh
-docker run -d -t -p 3000:3000 --name langui --restart=always docker.io/wenyang0/langui:latest
-```
-
-Or, you can manually compile it yourself if you prefer.
+## Run locally
 
 ```sh
-#clone the code 
 git clone https://github.com/ahmadbilaldev/langui.git
-
-#docker build 
-cd langui/
-docker build -t langui:v1 .
-
-#start server 
-docker run -d -t -p 3000:3000 --name langui --restart=always langui:v1
+cd langui
+yarn install
+yarn dev
 ```
-Finally, open your browser and access the service's address at http://serverIP:3000
+
+Requires Node.js 20.9 or later.
+
+## Docker
+
+```sh
+docker build -t langui .
+docker run -d -p 3000:3000 --name langui langui
+```
+
+Then open http://localhost:3000.
 
 ## Features
 
@@ -75,7 +73,7 @@ Finally, open your browser and access the service's address at http://serverIP:3
 
 - **Fully Responsive**: LangUI components are responsive, ensuring they look fantastic on any screen size or device.
 
-- **Easy Customization**: LangUI uses a two-color-only pallete. The two color pallete - slate and blue - allows for effortless customization into your brand's colors.
+- **Easy Customization**: LangUI uses a two-color-only palette. The two color palette - slate and blue - allows for effortless customization into your brand's colors.
 
 ## Screenshots
 
@@ -85,7 +83,7 @@ Finally, open your browser and access the service's address at http://serverIP:3
 
 ## Request a component
 
-Have an idea for a new component? We'd love to hear from you! Simply head over to our [GitHub repository](https://github.com/ahmadbilaldev/LangUI) and submit your component request. Let's collaborate and cook up something spicy together!
+Have an idea for a new component? We'd love to hear from you! Simply head over to our [GitHub repository](https://github.com/ahmadbilaldev/langui) and submit your component request. Let's collaborate and cook up something spicy together!
 
 ## Contributing
 
@@ -103,7 +101,7 @@ LangUI is licensed under the [MIT License](LICENSE).
 
 ## Authored By
 
-Originally authored by [Ahmad Bilal](https://github.com/ahmadbilaldev) – Founding Engineer at Langbase.
+Originally authored by [Ahmad Bilal](https://github.com/ahmadbilaldev) – Founding Engineer at [Command Code](https://commandcode.ai).
 
 For questions, integrations, and other discussions, feel free to reach out. 
 
@@ -116,10 +114,10 @@ For questions, integrations, and other discussions, feel free to reach out.
 
 ---
 
-Enjoy using LangUI to build stunning UIs for your AI and GPT projects.
+Enjoy using LangUI to build stunning UIs for your AI projects.
 
 🌟 If you find it helpful, don't forget to give it a star on GitHub! Stars are like little virtual hugs that keep us going! We appreciate every single one we receive.
 
-For any queries or issues, feel free to open an [issue](https://github.com/ahmadbilaldev/LangUI/issues) on the repository.
+For any queries or issues, feel free to open an [issue](https://github.com/ahmadbilaldev/langui/issues) on the repository.
 
 Happy coding! 😊

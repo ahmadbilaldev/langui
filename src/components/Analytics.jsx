@@ -5,7 +5,7 @@ import { usePathname, useSearchParams } from 'next/navigation'
 import { useEffect } from 'react'
 import { pageview } from '@util/analyticsHelper'
 
-export default function GoogleAnalytics(GA_MEASUREMENT_ID) {
+export default function GoogleAnalytics({ GA_MEASUREMENT_ID }) {
   const pathname = usePathname()
   const searchParams = useSearchParams()
 

@@ -1,10 +1,9 @@
 import matter from 'gray-matter'
 import { join } from 'path'
 import { promises as fs } from 'fs'
-import { serialize } from 'next-mdx-remote/serialize'
+import { MDXRemote } from 'next-mdx-remote/rsc'
 
 import Container from '@component/Container'
-import MdxRemoteRender from '@component/MdxRemoteRender'
 import ComponentsList from '@/components/ComponentsList'
 
 const mdxComponents = {
@@ -14,7 +13,7 @@ const mdxComponents = {
 const componentsDirectory = join(process.cwd(), '/src/data/components')
 
 export async function generateMetadata({ params }) {
-  const { collectionData } = await getCollection(params)
+  const { collectionData } = await getCollection(await params)
 
   return {
     title: `${collectionData.seo.title} | LangUI`,
@@ -35,8 +34,18 @@ export async function generateMetadata({ params }) {
   }
 }
 
+export const dynamicParams = false
+
 export async function generateStaticParams() {
-  return await fs.readdir(componentsDirectory)
+  const componentSlugs = await fs.readdir(componentsDirectory)
+
+  return componentSlugs.map((componentSlug) => {
+    const [category, ...collection] = componentSlug
+      .replace('.mdx', '')
+      .split('-')
+
+    return { category, collection: collection.join('-') }
+  })
 }
 
 async function getCollection(params) {
@@ -49,25 +58,19 @@ async function getCollection(params) {
 
   const { content, data: frontmatter } = matter(postItem)
 
-  const mdxSource = await serialize(content, {
-    mdxOptions: {
-      remarkPlugins: [],
-      rehypePlugins: [],
-    },
-    scope: frontmatter,
-  })
-
   return {
     collectionData: {
       ...frontmatter,
       slug: params.collection,
     },
-    collectionContent: mdxSource,
+    collectionContent: content,
   }
 }
 
 export default async function Page({ params }) {
-  const { collectionData, collectionContent } = await getCollection(params)
+  const { collectionData, collectionContent } = await getCollection(
+    await params
+  )
 
   const componentsData = {
     componentContainer: collectionData.container || '',
@@ -90,10 +93,10 @@ export default async function Page({ params }) {
   return (
     <Container classNames="px-4 max-w-screen-xl py-24 lg:py-32">
       <div className="prose prose-h1:text-slate-200 prose-h1:mb-12 max-w-none">
-        <MdxRemoteRender
-          mdxSource={collectionContent}
-          mdxComponents={mdxComponents}
-          mdxScope={componentsData}
+        <MDXRemote
+          source={collectionContent}
+          components={mdxComponents}
+          options={{ scope: componentsData, blockJS: false }}
         />
       </div>
     </Container>

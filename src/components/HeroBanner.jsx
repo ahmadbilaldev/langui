@@ -25,7 +25,7 @@ export default function HeroBanner({ children, subtitle, title }) {
               </h1>
               <p className="mt-6 text-base leading-8 text-slate-300 md:text-xl md:leading-10">
                 LangUI is an Open Source Tailwind library with free to use
-                components tailored for your AI and GPT projects. Focus on
+                components tailored for your AI projects. Focus on
                 building the next best project and let it handle the UI.
               </p>
               <div className="mt-12 flex flex-col gap-x-6 gap-y-4 sm:flex-row sm:items-center">
@@ -35,7 +35,7 @@ export default function HeroBanner({ children, subtitle, title }) {
                 >
                   Browse AI components{' '}
                   <span className="ml-1 h-fit animate-pulse rounded-md bg-white bg-opacity-25 px-2 py-1 text-[10px] leading-3">
-                    60+
+                    50+
                   </span>
                 </Link>
 
