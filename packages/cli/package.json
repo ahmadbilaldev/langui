@@ -1,0 +1,23 @@
+{
+  "name": "langui",
+  "version": "0.1.0",
+  "description": "Add LangUI components to your project from the command line.",
+  "license": "MIT",
+  "private": true,
+  "type": "module",
+  "bin": {
+    "langui": "bin/langui.js"
+  },
+  "files": [
+    "bin"
+  ],
+  "engines": {
+    "node": ">=18"
+  },
+  "homepage": "https://www.langui.dev",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/ahmadbilaldev/langui.git",
+    "directory": "packages/cli"
+  }
+}
