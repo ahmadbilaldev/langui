@@ -7,7 +7,7 @@ import BrandLogo from '@component/BrandLogo'
 import CollectionGrid from '@component/CollectionGrid'
 
 export async function generateMetadata({ params }) {
-  const { categoryData } = await getCategory(params)
+  const { categoryData } = await getCategory(await params)
 
   return {
     title: `AI Tailwind ${categoryData.title} | LangUI`,
@@ -28,8 +28,10 @@ export async function generateMetadata({ params }) {
   }
 }
 
+export const dynamicParams = false
+
 export async function generateStaticParams() {
-  return ['components']
+  return [{ category: 'components' }]
 }
 
 async function getCategory(params) {
@@ -77,7 +79,7 @@ async function getCategory(params) {
 }
 
 export default async function Page({ params }) {
-  const { categoryData, componentItems } = await getCategory(params)
+  const { categoryData, componentItems } = await getCategory(await params)
 
   return (
     <>
@@ -89,7 +91,7 @@ export default async function Page({ params }) {
             <BrandLogo withText={false} size={'16'} />
 
             <h1 className="mx-auto mt-10 max-w-6xl bg-gradient-to-r from-gray-200/60 via-gray-200 to-gray-200/60 bg-clip-text text-center text-4xl font-bold tracking-tight text-transparent sm:text-5xl md:text-6xl">
-              <span className="underline decoration-blue-600">60+</span>{' '}
+              <span className="underline decoration-blue-600">50+</span>{' '}
               responsive and dark mode enabled components to build your AI LLM
               apps.
             </h1>

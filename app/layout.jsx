@@ -1,5 +1,6 @@
 import 'prismjs/themes/prism-okaidia.css'
 import '@style/site.css'
+import { Suspense } from 'react'
 import { Poppins } from 'next/font/google'
 import Footer from '@component/Footer'
 import Header from '@component/Header'
@@ -17,11 +18,11 @@ const poppins = Poppins({
 export const metadata = {
   title: 'UI for your AI | LangUI',
   description:
-    'Open Source Tailwind CSS components for your AI and GPT projects.',
+    'Open Source Tailwind CSS components for your AI projects.',
   openGraph: {
     title: 'UI for your AI | LangUI',
     description:
-      'Open Source Tailwind CSS components for your AI and GPT projects.',
+      'Open Source Tailwind CSS components for your AI projects.',
     url: 'https://www.LangUI.dev/',
     siteName: 'LangUI',
     type: 'website',
@@ -31,7 +32,7 @@ export const metadata = {
     card: 'summary_large_image',
     title: 'UI for your AI | LangUI',
     description:
-      'Open Source Tailwind CSS components for your AI and GPT projects.',
+      'Open Source Tailwind CSS components for your AI projects.',
   },
 }
 
@@ -46,7 +47,13 @@ export default function RootLayout({ children }) {
         <link rel="icon" href="/favicon.ico" />
         <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
       </head>
-      <Analytics GA_MEASUREMENT_ID={process.env.NEXT_PUBLIC_GOOGLE_ANALYTICS} />
+      {process.env.NEXT_PUBLIC_GOOGLE_ANALYTICS && (
+        <Suspense fallback={null}>
+          <Analytics
+            GA_MEASUREMENT_ID={process.env.NEXT_PUBLIC_GOOGLE_ANALYTICS}
+          />
+        </Suspense>
+      )}
       <VercelAnalytics />
       <body className="bg-slate-900 antialiased">
         <Header />

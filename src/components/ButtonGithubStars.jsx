@@ -4,9 +4,7 @@ import IconGithub from './IconGithub'
 import Link from 'next/link'
 
 const fetchStars = async () => {
-  const res = await fetch('https://api.github.com/repos/ahmadbilaldev/langui', {
-    next: { revalidate: 1500 },
-  })
+  const res = await fetch('https://api.github.com/repos/ahmadbilaldev/langui')
   const data = await res.json()
   if (!res.ok) {
     return null
@@ -18,9 +16,9 @@ export default function ButtonGithubStars() {
   const [starCount, setStarCount] = useState(null)
 
   useEffect(() => {
-    const stars = fetchStars()
-    setStarCount(stars)
-    console.log(stars)
+    fetchStars()
+      .then(setStarCount)
+      .catch(() => {})
   }, [])
 
   return (

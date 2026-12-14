@@ -11,19 +11,19 @@ To contribute to LangUI, please follow these guidelines:
 2. **Clone the Repository**: Clone the forked repository to your local machine using Git. Use the following command:
 
    ```bash
-   git clone https://github.com/ahmadbilaldev/LangUI.git
+   git clone https://github.com/ahmadbilaldev/langui.git
     ```
 
-3. **Install Dependencies**: Ensure you have Node.js and npm installed. Run the following command in the project directory to install the required dependencies:
+3. **Install Dependencies**: Ensure you have Node.js 20.9+ and Yarn installed. Run the following command in the project directory to install the required dependencies:
 
     ```bash
-    npm install
+    yarn install
     ```
 
 4. **Run the Server**: Run the local server using:
 
     ```bash
-    npm run dev
+    yarn dev
     ```
 
 ## Making changes
@@ -39,7 +39,7 @@ To contribute to LangUI, please follow these guidelines:
 3. **Build your Component's CSS**: If you are building or making changes to a component, you will have to run the following command to build its CSS:
 
     ```bash
-    npm run css:components
+    yarn css:components
     ```
 
 4. **Test Your Changes**: Before submitting a pull request, ensure that your changes work as intended. Run tests if available and test the components in different viewports and modes.

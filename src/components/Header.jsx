@@ -74,7 +74,7 @@ function GithubLink() {
   return (
     <>
       <a
-        href="https://github.com/ahmadbilaldev/gpt-ui"
+        href="https://github.com/ahmadbilaldev/langui"
         rel="noreferrer"
         target="_blank"
         className="inline-block text-slate-200 hover:opacity-75 lg:hidden"

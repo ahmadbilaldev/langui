@@ -212,7 +212,7 @@ export default function HeroComponentsPreview() {
         </div>
       </div>
       <form className="col-span-2">
-        <label for="chat-input" className="sr-only">
+        <label htmlFor="chat-input" className="sr-only">
           Enter prompt here …
         </label>
         <div className="relative">
@@ -291,6 +291,7 @@ export default function HeroComponentsPreview() {
       <div className="col-span-2 flex-1 overflow-y-auto rounded-xl bg-slate-200 p-4 text-sm leading-6 text-slate-900 dark:bg-slate-800 dark:text-slate-300 sm:text-base sm:leading-7">
         <div className="flex flex-row px-2 py-4 sm:px-4">
           <img
+            alt=""
             className="mr-2 flex h-8 w-8 rounded-full sm:mr-4"
             src="https://dummyimage.com/256x256/363536/ffffff&text=U"
           />
@@ -349,6 +350,7 @@ export default function HeroComponentsPreview() {
         </div>
         <div className="mb-4 flex rounded-xl bg-slate-50 px-2 py-6 dark:bg-slate-900 sm:px-4">
           <img
+            alt=""
             className="mr-2 flex h-8 w-8 rounded-full sm:mr-4"
             src="https://dummyimage.com/256x256/354ea1/ffffff&text=G"
           />
