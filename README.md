@@ -16,7 +16,7 @@
 </p>
 <hr/>
 
-[LangUI](https://www.langui.dev) is a set of 71 beautifully designed Tailwind CSS components that you can copy and paste to build the UI for your AI app. It covers chat and prompt UIs for the web, and [terminal components](https://www.langui.dev/terminal) for agents and CLIs. Free. Customizable. Open Source.
+[LangUI](https://www.langui.dev) is a set of 91 beautifully designed Tailwind CSS components that you can copy and paste to build the UI for your AI app. It covers chat and prompt UIs for the web, the parts of an agent UI (thinking, tool calls, sources, model pickers, attachments and streaming), and [terminal components](https://www.langui.dev/terminal) for agents and CLIs. Free. Customizable. Open Source.
 
 ## Documentation
 

@@ -11,8 +11,8 @@ const heroTerminal = [
   ['terminal', 'prompt-inputs', 2],
   ['terminal', 'status-lines', 1],
 ]
-const heroWeb = ['components', 'prompt-containers', 4]
-const playground = ['components', 'prompt-messages', 2]
+const heroWeb = ['components', 'prompt-containers', 5]
+const playground = ['components', 'prompt-messages', 4]
 
 export default async function Page() {
   const catalogue = await getCatalogue()
@@ -41,7 +41,7 @@ export default async function Page() {
     {
       id: 'web',
       label: 'Web',
-      title: 'Web component: a prompt container',
+      title: 'Web component: an agent chat',
       html: componentPreviewHtml(webCode, 'p-2', true),
     },
   ]

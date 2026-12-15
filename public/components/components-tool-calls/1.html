@@ -1,0 +1,99 @@
+<ul role="list" aria-label="Tool calls" class="flex w-full flex-col gap-y-2">
+  <!-- Done -->
+  <li
+    class="flex min-h-11 items-center gap-x-3 rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm dark:border-slate-800 dark:bg-slate-900"
+  >
+    <svg
+      xmlns="http://www.w3.org/2000/svg"
+      class="h-4 w-4 shrink-0 text-green-600 dark:text-green-400"
+      aria-hidden="true"
+      viewBox="0 0 24 24"
+      stroke-width="1.75"
+      stroke="currentColor"
+      fill="none"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+    >
+      <path d="M3 12a9 9 0 1 0 18 0a9 9 0 1 0 -18 0" />
+      <path d="M9 12l2 2l4 -4" />
+    </svg>
+    <span class="sr-only">Done</span>
+    <span
+      class="shrink-0 whitespace-nowrap font-medium text-slate-900 dark:text-slate-100"
+      >Searched the web</span
+    >
+    <code class="truncate font-mono text-xs text-slate-600 dark:text-slate-400"
+      >applications of quantum computing</code
+    >
+    <span
+      class="ml-auto shrink-0 whitespace-nowrap text-xs tabular-nums text-slate-600 dark:text-slate-400"
+      >8 results</span
+    >
+  </li>
+  <!-- Running -->
+  <li
+    class="flex min-h-11 items-center gap-x-3 rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm dark:border-slate-800 dark:bg-slate-900"
+  >
+    <svg
+      xmlns="http://www.w3.org/2000/svg"
+      class="h-4 w-4 shrink-0 animate-spin text-blue-600 motion-reduce:animate-none dark:text-blue-400"
+      aria-hidden="true"
+      viewBox="0 0 24 24"
+      stroke-width="1.75"
+      stroke="currentColor"
+      fill="none"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+    >
+      <path d="M12 3a9 9 0 1 0 9 9" />
+    </svg>
+    <span class="sr-only">Running</span>
+    <span
+      class="shrink-0 whitespace-nowrap font-medium text-slate-900 dark:text-slate-100"
+      >Reading page</span
+    >
+    <code class="truncate font-mono text-xs text-slate-600 dark:text-slate-400"
+      >docs.example.com/qubits</code
+    >
+  </li>
+  <!-- Failed -->
+  <li
+    class="flex min-h-11 items-center gap-x-3 rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm dark:border-slate-800 dark:bg-slate-900"
+  >
+    <svg
+      xmlns="http://www.w3.org/2000/svg"
+      class="h-4 w-4 shrink-0 text-red-600 dark:text-red-400"
+      aria-hidden="true"
+      viewBox="0 0 24 24"
+      stroke-width="1.75"
+      stroke="currentColor"
+      fill="none"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+    >
+      <path d="M3 12a9 9 0 1 0 18 0a9 9 0 0 0 -18 0" />
+      <path d="M12 8v4" />
+      <path d="M12 16h.01" />
+    </svg>
+    <span class="sr-only">Failed</span>
+    <span
+      class="shrink-0 whitespace-nowrap font-medium text-slate-900 dark:text-slate-100"
+      >Read page</span
+    >
+    <code class="truncate font-mono text-xs text-slate-600 dark:text-slate-400"
+      >example.org/paper</code
+    >
+    <span
+      class="ml-auto shrink-0 whitespace-nowrap text-xs text-red-600 dark:text-red-400"
+      >Timed out</span
+    >
+    <button
+      type="button"
+      class="-my-1 -mr-1.5 inline-flex h-8 shrink-0 items-center justify-center gap-x-2 rounded-lg border border-slate-300 bg-white px-3 text-sm font-medium text-slate-900 transition-colors hover:bg-slate-100 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600 active:bg-slate-200 disabled:cursor-not-allowed disabled:opacity-50 motion-reduce:transition-none dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100 dark:hover:bg-slate-800 dark:focus-visible:outline-blue-500 dark:active:bg-slate-700"
+    >
+      <span
+        >Retry<span class="sr-only"> Read page example.org/paper</span></span
+      >
+    </button>
+  </li>
+</ul>

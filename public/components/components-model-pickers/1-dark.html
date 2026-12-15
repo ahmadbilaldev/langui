@@ -1,0 +1,95 @@
+<div class="relative inline-block">
+  <!-- Trigger -->
+  <button
+    type="button"
+    aria-haspopup="listbox"
+    aria-expanded="true"
+    aria-controls="model-menu"
+    class="group inline-flex h-10 items-center justify-center gap-x-2 rounded-lg border border-slate-300 bg-white pl-4 pr-3 text-sm font-medium text-slate-900 transition-colors hover:bg-slate-100 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600 active:bg-slate-200 disabled:cursor-not-allowed disabled:opacity-50 motion-reduce:transition-none dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100 dark:hover:bg-slate-800 dark:focus-visible:outline-blue-500 dark:active:bg-slate-700"
+  >
+    <span class="sr-only">Model: </span>Balanced
+    <svg
+      xmlns="http://www.w3.org/2000/svg"
+      class="h-4 w-4 text-slate-600 transition-transform group-aria-expanded:rotate-180 motion-reduce:transition-none dark:text-slate-400"
+      aria-hidden="true"
+      viewBox="0 0 24 24"
+      stroke-width="1.75"
+      stroke="currentColor"
+      fill="none"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+    >
+      <path d="M6 9l6 6l6 -6" />
+    </svg>
+  </button>
+  <!-- Menu -->
+  <!-- In an app, move focus between the options with the arrow keys and keep a single tab stop. -->
+  <div
+    id="model-menu"
+    role="listbox"
+    aria-label="Model"
+    class="absolute left-0 top-full z-10 mt-2 w-72 space-y-1 rounded-xl border border-slate-200 bg-white p-1 shadow-lg dark:border-slate-800 dark:bg-slate-900"
+  >
+    <button
+      type="button"
+      role="option"
+      aria-selected="false"
+      class="flex w-full items-start gap-x-3 rounded-lg px-3 py-2 text-left transition-colors hover:bg-slate-100 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600 active:bg-slate-200 aria-selected:bg-slate-100 motion-reduce:transition-none dark:hover:bg-slate-800 dark:focus-visible:outline-blue-500 dark:active:bg-slate-700 dark:aria-selected:bg-slate-800"
+    >
+      <span class="min-w-0 flex-1">
+        <span
+          class="block text-sm font-medium text-slate-900 dark:text-slate-100"
+          >Fast</span
+        >
+        <span class="block text-xs text-slate-600 dark:text-slate-400"
+          >Quick answers for everyday tasks</span
+        >
+      </span>
+    </button>
+    <button
+      type="button"
+      role="option"
+      aria-selected="true"
+      class="flex w-full items-start gap-x-3 rounded-lg px-3 py-2 text-left transition-colors hover:bg-slate-100 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600 active:bg-slate-200 aria-selected:bg-slate-100 motion-reduce:transition-none dark:hover:bg-slate-800 dark:focus-visible:outline-blue-500 dark:active:bg-slate-700 dark:aria-selected:bg-slate-800"
+    >
+      <span class="min-w-0 flex-1">
+        <span
+          class="block text-sm font-medium text-slate-900 dark:text-slate-100"
+          >Balanced</span
+        >
+        <span class="block text-xs text-slate-600 dark:text-slate-400"
+          >Good for most work</span
+        >
+      </span>
+      <svg
+        xmlns="http://www.w3.org/2000/svg"
+        class="mt-0.5 h-4 w-4 shrink-0 text-blue-600 dark:text-blue-400"
+        aria-hidden="true"
+        viewBox="0 0 24 24"
+        stroke-width="1.75"
+        stroke="currentColor"
+        fill="none"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      >
+        <path d="M5 12l5 5l10 -10" />
+      </svg>
+    </button>
+    <button
+      type="button"
+      role="option"
+      aria-selected="false"
+      class="flex w-full items-start gap-x-3 rounded-lg px-3 py-2 text-left transition-colors hover:bg-slate-100 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600 active:bg-slate-200 aria-selected:bg-slate-100 motion-reduce:transition-none dark:hover:bg-slate-800 dark:focus-visible:outline-blue-500 dark:active:bg-slate-700 dark:aria-selected:bg-slate-800"
+    >
+      <span class="min-w-0 flex-1">
+        <span
+          class="block text-sm font-medium text-slate-900 dark:text-slate-100"
+          >Reasoning</span
+        >
+        <span class="block text-xs text-slate-600 dark:text-slate-400"
+          >Thinks longer on hard problems</span
+        >
+      </span>
+    </button>
+  </div>
+</div>
